@@ -764,9 +764,17 @@ function build() {
     cue(tt, 'tick', 0.8);
   }
   cue(T('extra') + 0.05, 'ding');
+  cue(0.4, 'pop', 0.8);
+  cue(T('weeks') - 0.05, 'whoosh', 0.7);
+  cue(WT('weeks', 'THREE'), 'pop', 0.8); cue(WT('weeks', 'TWICE'), 'pop', 0.8); cue(WT('weeks', 'TWELVE'), 'pop', 0.8);
+  for (let i = 0; i < 12; i++) cue(lerp(WT('weeks', 'THREE'), E('weeks') + 0.1, (i + 1) / 12), 'tick', 0.45);
+  cue(E('weeks') + 0.15, 'pop', 0.9);
+  cue(T('building') - 0.05, 'rise', 1.0);
+  cue(T('building') + 2.1, 'ding', 1.0);
+  cue(WT('building', 'TWENTY'), 'hit', 0.8);
+  cue(T('lever') - 0.15, 'whoosh', 0.7);
   cue(T('lever') + 0.05, 'pop', 0.7); cue(T('lever') + 0.13, 'pop', 0.7);
   cue(WT('weaker', 'NOT'), 'pop');
-  cue(T('compare') + 0.05, 'pop', 0.8);
   cue(T('built') - 0.3, 'rise', 0.9);
   cue(WT('built', 'ANVIL'), 'clang', 0.8);
   cue(T('plans') + 0.1, 'pop', 0.8);
@@ -837,8 +845,8 @@ function render(t) {
 
   screenSpace();
   // ---- distance meters (multiply scene)
-  if (inS(T('multiply') - 0.1, T('lever') - 0.1)) {
-    const a = prog(t, T('multiply'), T('multiply') + 0.35) * (1 - prog(t, T('lever') - 0.35, T('lever') - 0.1));
+  if (inS(T('multiply') - 0.1, T('weeks') + 0.2)) {
+    const a = prog(t, T('multiply'), T('multiply') + 0.35) * (1 - prog(t, T('weeks') - 0.1, T('weeks') + 0.15));
     const ph = phaseAt(t);
     const done = clamp(ph - REP0, 0, 10);
     const comp = Math.floor(done), f = frac(done);
@@ -862,8 +870,8 @@ function render(t) {
     const rep = Math.max(1, Math.min(10, comp + (done < 10 ? 1 : 0)));
     tag(`REP ${rep} / 10`, 'total bar travel', W - 40, 270, { bg: 'dark', size: 50, anchor: 'right', a: a });
     // banner
-    const ba = prog(t, T('extra') + 0.05, T('extra') + 0.35) * (1 - prog(t, T('lever') - 0.35, T('lever') - 0.1));
-    tag('+0.8 METERS', '≈ 2 EXTRA REPS OF PURE PRESSING', W / 2, 520, { bg: 'blue', size: 74, a: ba });
+    const ba = prog(t, T('extra') + 0.05, T('extra') + 0.35) * (1 - prog(t, T('weeks') - 0.1, T('weeks') + 0.15));
+    tag('+0.8 METERS', '≈ 2 EXTRA REPS NOBODY COUNTS', W / 2, 520, { bg: 'blue', size: 74, a: ba });
   }
 
   // ---- top cards
@@ -875,6 +883,7 @@ function render(t) {
       { title: 'SHORT LEVER', sub: '80 kg · less torque', pill: 'LESS' }, { title: 'LONG LEVER', sub: '80 kg · MORE torque', pill: 'MORE' });
 
   // ---- tags
+  tag('LONG ARMS = WEAK BENCH?', null, W / 2, 520, { bg: 'white', size: 58, a: prog(t, 0.35, 0.65) * (1 - prog(t, WT('same', 'SAME') - 0.1, WT('same', 'SAME'))) });
   tag('SAME 80 KG', null, W / 2, 520, { bg: 'blue', size: 62, a: prog(t, WT('same', 'SAME'), WT('same', 'SAME') + 0.28) * (1 - prog(t, T('easier') - 0.2, T('easier') - 0.1)) });
   tag('EASIER?', 'short arms · 80 kg', W - 40, 280, { bg: 'green', size: 60, anchor: 'right', a: prog(t, T('easier'), T('easier') + 0.28) * (1 - prog(t, T('harder') - 0.15, T('harder') - 0.1)) });
   tag('HARDER?', 'long arms · 80 kg', W - 40, 280, { bg: 'red', size: 60, anchor: 'right', a: prog(t, T('harder'), T('harder') + 0.28) * (1 - prog(t, T('exact') - 0.15, T('exact') - 0.1)) });
@@ -895,13 +904,14 @@ function render(t) {
   // not weaker / compare
   const nw = prog(t, WT('weaker', 'NOT'), WT('weaker', 'NOT') + 0.28) * (1 - prog(t, T('built') - 0.35, T('built') - 0.2));
   tag('NOT WEAKER', "you're doing more work", W - 40, 280, { bg: 'blue', size: 60, anchor: 'right', a: nw });
-  tag('YOU  VS.  YOUR LAST TIME', null, W / 2, 520, { bg: 'white', size: 56, a: prog(t, T('compare') + 0.05, T('compare') + 0.3) * (1 - prog(t, T('built') - 0.35, T('built') - 0.2)) });
 
-  // ---- dim world for phone / CTA
-  const dim = prog(t, T('built') - 0.35, T('built') + 0.1);
+  // ---- dim world for weeks/building, phone / CTA
+  const dimW = prog(t, T('weeks') - 0.1, T('weeks') + 0.25) * (1 - prog(t, T('lever') - 0.3, T('lever') - 0.05));
+  const dim = Math.max(dimW * 0.9, prog(t, T('built') - 0.35, T('built') + 0.1));
   if (dim > 0) {
-    ctx.fillStyle = `rgba(8,8,9,${0.78 * dim})`; ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = `rgba(8,8,9,${0.8 * dim})`; ctx.fillRect(0, 0, W, H);
   }
+  drawWeeks(t);
   const phone = drawPhone(t);
   screenSpace();
   callouts(t, phone);
@@ -916,6 +926,99 @@ function render(t) {
   const logoBig = prog(t, T('cta') + 0.0, T('cta') + 0.5);
   drawLogo(40, 112, 1);
   drawCaption(t);
+}
+
+// ---------------------------------------------------------------- 12 weeks grid + building
+function drawWeeks(t) {
+  const t0 = T('weeks') - 0.05, t1 = T('lever') - 0.25;
+  if (t < t0 || t > t1 + 0.3) return;
+  screenSpace();
+  const out = prog(t, t1, t1 + 0.3);
+  // chips: 3 SETS × 2 / WEEK × 12 WEEKS = 72 SETS
+  const chips = [['3 SETS', WT('weeks', 'THREE'), 'dark'], ['× 2 / WEEK', WT('weeks', 'TWICE'), 'dark'], ['× 12 WEEKS', WT('weeks', 'TWELVE'), 'dark'], ['= 72 SETS', E('weeks') + 0.15, 'blue']];
+  const font = '800 40px BarlowC';
+  const ws = chips.map(c => tw(c[0], font, 1) + 34);
+  let x = W / 2 - (ws.reduce((a, b) => a + b, 0) + 12 * 3) / 2;
+  ctx.save(); ctx.globalAlpha = 1 - out;
+  chips.forEach((c, i) => {
+    const a = prog(t, c[1], c[1] + 0.25);
+    if (a > 0) pill(c[0], x, 290, { bg: c[2], size: 40, pop: eBack(a) });
+    x += ws[i] + 12;
+  });
+  ctx.restore();
+  // grid (like ANVIL's calendar) -> fades as the building rises
+  const tb = T('building') - 0.05;
+  const gOut = prog(t, tb, tb + 0.35);
+  if (gOut < 1) {
+    const cw = 62, ch = 40, gap = 12, gw = 12 * cw + 11 * gap, gx = (W - gw) / 2, gy = 620;
+    const fill0 = WT('weeks', 'THREE'), fill1 = E('weeks') + 0.1;
+    const nFill = 72 * prog(t, fill0, fill1);
+    ctx.save(); ctx.globalAlpha = (1 - gOut) * prog(t, t0, t0 + 0.25);
+    ctx.translate(W / 2, gy + 180); ctx.scale(1 - 0.15 * gOut, 1 - 0.15 * gOut); ctx.translate(-W / 2, -(gy + 180));
+    txt('12 WEEKS · 2 SESSIONS · 3 SETS', W / 2, gy - 34, { font: '600 26px Archivo', color: C.grey, align: 'center', ls: 4 });
+    ctx.fillStyle = '#121316'; rrect(gx - 28, gy - 10, gw + 56, 6 * ch + 5 * gap + 20 + 50, 26); ctx.fill();
+    for (let c = 0; c < 12; c++) for (let r = 0; r < 6; r++) {
+      const idx = c * 6 + r;
+      const on = clamp(nFill - idx);
+      ctx.fillStyle = '#1C1D22'; rrect(gx + c * (cw + gap), gy + 10 + r * (ch + gap), cw, ch, 10); ctx.fill();
+      if (on > 0) {
+        ctx.save(); ctx.globalAlpha *= on;
+        ctx.fillStyle = '#2F4F8F'; rrect(gx + c * (cw + gap), gy + 10 + r * (ch + gap), cw, ch, 10); ctx.fill();
+        ctx.restore();
+      }
+    }
+    txt(`+${(0.8 * Math.floor(nFill)).toFixed(1)} m extra`, W / 2, gy + 6 * (ch + gap) + 50, { font: '800 40px BarlowC', color: C.blue, align: 'center', ls: 1 });
+    ctx.restore();
+  }
+  // building
+  const bIn = prog(t, tb + 0.1, tb + 2.2);
+  if (bIn > 0) {
+    const g = eInOut(bIn);
+    const bw = 300, fullH = 760, baseY = 1290, floors = 20, fh = fullH / floors;
+    const bx = W / 2 - bw / 2 + 40, hNow = fullH * g, top = baseY - hNow;
+    ctx.save(); ctx.globalAlpha = 1 - out;
+    // ground line
+    ctx.fillStyle = '#2A2C33'; ctx.fillRect(140, baseY, 800, 4);
+    // glow
+    let gr = ctx.createRadialGradient(bx + bw / 2, baseY - hNow / 2, 20, bx + bw / 2, baseY - hNow / 2, 520);
+    gr.addColorStop(0, 'rgba(91,141,239,0.20)'); gr.addColorStop(1, 'rgba(91,141,239,0)');
+    ctx.fillStyle = gr; ctx.fillRect(0, top - 400, W, hNow + 600);
+    // body
+    ctx.fillStyle = '#14161C'; ctx.fillRect(bx, top, bw, hNow);
+    ctx.strokeStyle = C.blue; ctx.lineWidth = 3; ctx.strokeRect(bx, top, bw, hNow);
+    const litFloors = floors * g;
+    for (let f = 0; f < floors; f++) {
+      const fy = baseY - (f + 1) * fh;
+      if (fy + fh < top - 0.5) break;
+      const lit = clamp(litFloors - f);
+      for (let w = 0; w < 5; w++) {
+        const wx = bx + 22 + w * 54, wy = fy + 9;
+        if (wy < top) continue;
+        ctx.fillStyle = lit > 0.5 ? (((f * 7 + w * 3) % 5) ? '#9DB9F5' : '#5B8DEF') : '#22252D';
+        ctx.fillRect(wx, wy, 36, fh - 18);
+      }
+    }
+    // roof cap
+    ctx.fillStyle = C.blue; ctx.fillRect(bx - 8, top - 6, bw + 16, 8);
+    // tiny person for scale
+    ctx.fillStyle = '#F4F4F2';
+    const px = bx - 60;
+    circle(px, baseY - 30, 6, '#F4F4F2'); ctx.fillRect(px - 4, baseY - 24, 8, 14); ctx.fillRect(px - 4, baseY - 10, 3, 10); ctx.fillRect(px + 1, baseY - 10, 3, 10);
+    txt('YOU', px, baseY + 40, { font: '700 26px BarlowC', color: C.grey, align: 'center', ls: 2 });
+    // height ruler + counter
+    const rx = bx - 30;
+    ctx.strokeStyle = 'rgba(244,244,242,0.35)'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(rx, baseY); ctx.lineTo(rx, top); ctx.stroke();
+    for (let m = 0; m <= 57.6; m += 10) {
+      const yy = baseY - fullH * m / 57.6; if (yy < top) break;
+      ctx.beginPath(); ctx.moveTo(rx - 10, yy); ctx.lineTo(rx, yy); ctx.stroke();
+      if (m > 0) txt(m + ' m', rx - 18, yy + 9, { font: '600 24px Barlow', color: C.grey, align: 'right' });
+    }
+    pill(`${(57.6 * g).toFixed(1)} M`, bx + bw + 24, Math.max(top, 300), { bg: 'blue', size: 52, pop: 1 });
+    ctx.restore();
+    const lab = prog(t, WT('building', 'TWENTY'), WT('building', 'TWENTY') + 0.28) * (1 - out);
+    tag('≈ 20-STORY BUILDING', null, W / 2, 420, { bg: 'white', size: 58, a: lab });
+  }
 }
 
 // ---------------------------------------------------------------- boot

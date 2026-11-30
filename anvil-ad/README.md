@@ -1,6 +1,6 @@
 # ANVIL — "Long arms on bench" ad
 
-`ANVIL_ad.mp4`: 1080×1920 vertical, 30 fps, ~68 s, voiceover + sound effects, built for Reels/TikTok/Shorts.
+`ANVIL_ad.mp4`: 1080×1920 vertical, 30 fps, ~65 s, voiceover + sound effects, built for Reels/TikTok/Shorts.
 
 ## What the reference ad (Repivo) does — and how ANVIL's version mirrors it
 
@@ -12,6 +12,7 @@
 | Twist | "But it's not that simple" (red tag) | "But it's not that simple" (red, shaking tag) |
 | Measurement | dead hang → chin over bar: 52 cm vs 60 cm, +15 % | lockout → chest: 38 cm vs 46 cm, about +20 % |
 | Multiply | 12 reps: 6.2 m vs 7.2 m, "+1 meter ≈ 2 extra reps" | 10 reps: 3.8 m vs 4.6 m, "+0.8 m ≈ almost 2 extra reps" |
+| *(new)* Scale-up | — | 72 sets over 12 weeks → 57.6 m, "a twenty-story building" (grid + building animation) |
 | Leverage | longer levers → more torque | longer levers at shoulders/elbows → harder bottom |
 | Reframe | "You're not weaker, you're doing a bigger job" | "You're not weaker. You're doing more work." |
 | Product | app keeps your numbers, "Set 1 · last time 9 reps" | ANVIL plans the workout, logs sets, coach says what to lift next, "Set 1 · last time 80 kg × 8 · to beat 82.5 kg" |
@@ -24,22 +25,30 @@ ANVIL-specific: the app's dark theme, its blue gradient accent, the wide heavy A
 spaced grey labels, real ANVIL screens (Today → Upper A, Bench Press logging, ANVIL Coach), and an
 anvil "clang" on the brand name and the CTA.
 
-## Voiceover script
+## Voiceover script (v2)
+
+Voice: Kokoro `am_fenrir`, speed 1.03 (~2.96 words/s, matching the reference narrator). It was picked by
+measuring the reference voice: median pitch 145 Hz vs 143 Hz for am_fenrir, a wide pitch range
+(an animated delivery) and the closest tone colour of all the candidate voices.
 
 > Send this to your long-armed friend who hates bench. Same eighty kilos on the bar.
-> Who has it easier, who has it harder, or is it the exact same?
-> People say a bench is a bench. Same bar, same plates, completely fair. But it's not that simple.
-> Watch the bar path, from lockout down to your chest. With short arms, the bar travels about
-> thirty-eight centimeters. With long arms, same eighty kilos, it travels about forty-six
-> centimeters. That's about twenty percent further, on every single rep.
-> Now multiply that across ten reps. The short lifter presses about three point eight meters.
-> The long lifter presses about four point six meters. That's almost two extra reps of pure pressing.
-> And longer arms also mean longer levers at your shoulders and elbows, so the bottom of every rep
-> is harder too. So if your arms are long, you're not weaker. You're doing more work.
-> Compare your bench only with your own last time.
-> That's why we built ANVIL. It plans your workout and logs every set, then tells you exactly what
-> to lift next, so you always know what to beat.
+> So who has it easier? Who has it harder? Or is it the exact same?
+> Same bar, same plates. Sounds fair, right? But it's not that simple!
+> Watch the bar path, from lockout down to the chest. With short arms, the bar travels about
+> thirty-eight centimeters. With long arms, same eighty kilos, it travels about forty-six.
+> That's twenty percent further, on every single rep.
+> Now multiply that across ten reps. Short arms press about three point eight meters.
+> Long arms press four point six. That's almost two extra reps nobody counts.
+> Now do that three sets, twice a week, for twelve weeks. That's almost sixty extra meters.
+> A twenty-story building!
+> And longer arms mean longer levers, so the bottom of every rep is harder too.
+> So if your arms are long, you're not weaker. You're doing more work.
+> That's why we built ANVIL. It plans your workout, logs every set, and tells you exactly what to
+> lift next, so you're always beating your last time, not your friend.
 > Comment LIFT, and we'll send you the app for free.
+
+Math: 10 reps × 38 cm = 3.8 m, 10 × 46 cm = 4.6 m, difference 0.8 m ≈ 1.7 reps.
+3 sets × 2 sessions × 12 weeks = 72 sets × 0.8 m = 57.6 m ≈ a 20-story building (~3 m per floor).
 
 ## Post caption (ready to paste)
 
@@ -64,7 +73,7 @@ Everything is generated from code, so wording, numbers and colours can be change
 
 ```
 cd build
-python3 tts.py <kokoro_model_dir> out      # voiceover + word timings (Kokoro TTS, voice am_michael)
+python3 tts.py <kokoro_model_dir> out      # voiceover + word timings (Kokoro TTS, voice am_fenrir)
 node render.js stills /tmp/prev 1.5 28.5   # preview frames
 node render.js video out/video.mp4 30      # frames → video, also writes out/cues.json
 python3 mix.py                             # sound effects + voice → out/mix.wav
