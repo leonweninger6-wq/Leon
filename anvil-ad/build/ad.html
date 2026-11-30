@@ -750,7 +750,7 @@ function build() {
   cue(0.15, 'pop', 0.7); cue(0.25, 'pop', 0.7);
   cue(WT('same', 'SAME'), 'pop');
   cue(T('easier') + 0.05, 'pop'); cue(T('harder') + 0.05, 'pop'); cue(T('exact') + 0.05, 'pop');
-  cue(WT('simple', 'NOBODY'), 'hit');
+  cue(WT('simple', 'NOT'), 'hit');
   cue(T('watch') + 0.1, 'pop', 0.7);
   cue(T('watch') + 0.6, 'rise', 0.6);
   cue(WT('short', 'THIRTY'), 'ding');
@@ -815,7 +815,7 @@ function render(t) {
   const optA = {}, optB = {};
   const inS = (a, b) => t >= a && t < b;
   if (inS(T('harder') - 0.12, T('exact') - 0.12)) optB.strain = prog(t, T('harder'), T('harder') + 0.3), optB.muscle = 0.95;
-  if (inS(WT('simple', 'NOBODY'), T('watch'))) optB.strain = 0.7;
+  if (inS(WT('simple', 'NOT'), T('watch'))) optB.strain = 0.7;
   if (inS(T('long') - 0.15, T('multiply'))) optB.plateBlue = true;
   if (inS(T('lever'), T('weaker'))) {
     const a = prog(t, T('lever') + 0.1, T('lever') + 0.5);
@@ -888,10 +888,10 @@ function render(t) {
   tag('SAME 80 KG', null, W / 2, 520, { bg: 'blue', size: 62, a: prog(t, WT('same', 'SAME'), WT('same', 'SAME') + 0.28) * (1 - prog(t, T('easier') - 0.2, T('easier') - 0.1)) });
   tag('EASIER?', 'short arms · 80 kg', W - 40, 280, { bg: 'green', size: 60, anchor: 'right', a: prog(t, T('easier'), T('easier') + 0.28) * (1 - prog(t, T('harder') - 0.15, T('harder') - 0.1)) });
   tag('HARDER?', 'long arms · 80 kg', W - 40, 280, { bg: 'red', size: 60, anchor: 'right', a: prog(t, T('harder'), T('harder') + 0.28) * (1 - prog(t, T('exact') - 0.15, T('exact') - 0.1)) });
-  tag('EXACT SAME?', null, W / 2, 500, { bg: 'white', size: 62, a: prog(t, T('exact'), T('exact') + 0.28) * (1 - prog(t, WT('simple', 'NOBODY') - 0.05, WT('simple', 'NOBODY'))) });
-  tag('NOBODY TELLS YOU THIS', null, W / 2, 500, {
-    bg: 'red', size: 66, rot: -0.04, shake: 4 * (1 - prog(t, WT('simple', 'NOBODY'), WT('simple', 'NOBODY') + 0.5)),
-    a: prog(t, WT('simple', 'NOBODY'), WT('simple', 'NOBODY') + 0.25) * (1 - prog(t, T('watch') - 0.2, T('watch') - 0.1)),
+  tag('EXACT SAME?', null, W / 2, 500, { bg: 'white', size: 62, a: prog(t, T('exact'), T('exact') + 0.28) * (1 - prog(t, WT('simple', 'NOT') - 0.05, WT('simple', 'NOT'))) });
+  tag('NOT THAT SIMPLE', null, W / 2, 500, {
+    bg: 'red', size: 66, rot: -0.04, shake: 4 * (1 - prog(t, WT('simple', 'NOT'), WT('simple', 'NOT') + 0.5)),
+    a: prog(t, WT('simple', 'NOT'), WT('simple', 'NOT') + 0.25) * (1 - prog(t, T('watch') - 0.2, T('watch') - 0.1)),
   });
   // solo chips
   const sa = prog(t, T('watch') + 0.05, T('watch') + 0.3) * (1 - prog(t, T('long') - 0.2, T('long') - 0.1));
