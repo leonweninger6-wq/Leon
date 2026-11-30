@@ -25,24 +25,25 @@ ANVIL-specific: the app's dark theme, its blue gradient accent, the wide heavy A
 spaced grey labels, real ANVIL screens (Today → Upper A, Bench Press logging, ANVIL Coach), and an
 anvil "clang" on the brand name and the CTA.
 
-## Voiceover script (v2)
+## Voiceover script (v3, `ANVIL_ad_v3.mp4`, ~70 s)
 
-Voice: Kokoro `am_fenrir`, speed 1.03 (~2.96 words/s, matching the reference narrator). It was picked by
-measuring the reference voice: median pitch 145 Hz vs 143 Hz for am_fenrir, a wide pitch range
-(an animated delivery) and the closest tone colour of all the candidate voices.
+`ANVIL_ad.mp4` is v2 (same visuals, earlier wording). Voice: Kokoro `am_fenrir`, speed 1.03 (~2.95 words/s,
+matching the reference narrator), picked by measuring the reference voice: median pitch 145 Hz vs
+143 Hz, a wide pitch range (an animated delivery) and the closest tone colour of all the candidates.
 
-> Send this to your long-armed friend who hates bench. Same eighty kilos on the bar.
+> Send this to your long-armed friend who thinks they're bad at bench. Same eighty kilos on the bar.
 > So who has it easier? Who has it harder? Or is it the exact same?
-> Same bar, same plates. Sounds fair, right? But it's not that simple!
+> Same bar, same plates. Sounds fair, right? But here's what nobody tells you.
 > Watch the bar path, from lockout down to the chest. With short arms, the bar travels about
 > thirty-eight centimeters. With long arms, same eighty kilos, it travels about forty-six.
-> That's twenty percent further, on every single rep.
+> That's twenty percent further. Every. Single. Rep.
 > Now multiply that across ten reps. Short arms press about three point eight meters.
-> Long arms press four point six. That's almost two extra reps nobody counts.
+> Long arms? Four point six. That's almost two extra reps nobody counts.
 > Now do that three sets, twice a week, for twelve weeks. That's almost sixty extra meters.
-> A twenty-story building!
-> And longer arms mean longer levers, so the bottom of every rep is harder too.
+> You basically pressed a twenty-story building!
+> And longer arms mean longer levers, so the bottom of every rep is brutal too.
 > So if your arms are long, you're not weaker. You're doing more work.
+> Compare your bench only with your own last time.
 > That's why we built ANVIL. It plans your workout, logs every set, and tells you exactly what to
 > lift next, so you're always beating your last time, not your friend.
 > Comment LIFT, and we'll send you the app for free.
