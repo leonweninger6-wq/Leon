@@ -1,0 +1,14 @@
+{
+  "provider": "ElevenLabs",
+  "model_id": "eleven_v4",
+  "primary": {
+    "name": "James - Conversational, Energetic, Punchy",
+    "voice_id": "QhpsGjDKZmM9qRYdMhBD",
+    "use": "main ANVIL ad voice"
+  },
+  "secondary": {
+    "name": "Jessica | Playful, Bright, Warm",
+    "voice_id": "r1KmysJdVYZjJCm4mL3b",
+    "use": "alternate / female version of the ad"
+  }
+}

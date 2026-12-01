@@ -2,6 +2,24 @@
 
 `ANVIL_ad.mp4`: 1080×1920 vertical, 30 fps, ~65 s, voiceover + sound effects, built for Reels/TikTok/Shorts.
 
+## Final version: `ANVIL_ad_James.mp4` (ElevenLabs voice)
+
+- **Voices (locked in `voices.json`):** primary **James – Conversational, Energetic, Punchy**
+  (`QhpsGjDKZmM9qRYdMhBD`), secondary **Jessica – Playful, Bright, Warm** (`r1KmysJdVYZjJCm4mL3b`),
+  ElevenLabs model `eleven_v4`.
+- **Script:** v2 wording plus "Compare your bench only with your own last time." ~76 s at about
+  2.6 words/s.
+- **Voiceover files:** `voiceover/james_v2.mp3` and its word timings from ElevenLabs Scribe,
+  `voiceover/james_v2_words.json`.
+- **Re-render with these files:**
+  ```
+  cd build
+  python3 align_el.py ../voiceover/james_v2.mp3 ../voiceover/james_v2_words.json out
+  node render.js video out/video.mp4 30 && python3 mix.py
+  ffmpeg -i out/video.mp4 -i out/mix.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 192k -af loudnorm=I=-14:TP=-1 -shortest ../ANVIL_ad_James.mp4
+  ```
+- **Posting:** this needs an ElevenLabs paid plan (Starter or higher) for commercial use.
+
 ## What the reference ad (Repivo) does — and how ANVIL's version mirrors it
 
 | Beat | Repivo (pull-ups, tall vs short) | ANVIL (bench, long vs short arms) |
