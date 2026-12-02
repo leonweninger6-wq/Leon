@@ -1,123 +1,202 @@
-=== PHYSIK 7C SPICKER ===
+═══ PHYSIK 7C – SPICKZETTEL ═══
+0 Vorgehen · 1 Grundbegriffe · 2 Stromkreis · 3 Schaltungen · 4 Energie/Haushalt · 5 E-Feld · 6 Kondensator · 7 Magnetfeld · 8 Induktion · 9 Motor/Generator/Wechselstrom · 10 Energieversorgung · 11 Einheiten/Konstanten
 
-1 STROM
-U=Spannung(V) drueckt
-I=Strom(A) fliesst
-R=Widerstand(Ohm) bremst
-U=R*I  I=U/R  R=U/I
-I=Q/t
-P=U*I=I^2*R=U^2/R (Watt)
-E=P*t (J), 1kWh=3.6e6 J
-Strom nicht verbraucht, nur Energie umgewandelt
-U=W/Q (Energie pro Ladung)
-Draht: R=rho*l/A
-Amperemeter in Reihe, Voltmeter parallel
+━━ 0 SO GEHST DU VOR ━━
+RECHENAUFGABE:
+1. Worum geht es? Bild im Kopf. Welches Thema? (2 Platten = Kondensator, Widerstände = Schaltung, Draht im Magnet = Lorentzkraft, Bewegung/Änderung = Induktion)
+2. Gegeben/Gesucht mit Einheiten aufschreiben.
+3. Alles in SI umrechnen: cm→m (÷100), mm→m (÷1000), mA→A (÷1000), min→s (·60), kW→W (·1000).
+4. Formel suchen, in der Gegebenes + Gesuchtes vorkommen. Umstellen (Dreieck-Trick).
+5. Einsetzen, rechnen, Einheit dazu.
+6. Check: Ergebnis sinnvoll? (parallel R < kleinster R, Knotenregel-Summe stimmt?)
+7. Antwortsatz schreiben.
+Fallen: Durchmesser ≠ Radius (r = d/2) · Kehrwert bei Parallel vergessen · Zehnerpotenzen mit EXP/×10ˣ eingeben.
 
-2 REIHE / PARALLEL
-Reihe: I gleich, U teilt sich
- R=R1+R2+R3
-Parallel: U gleich, I teilt sich
- 1/R=1/R1+1/R2+1/R3
- -> AM ENDE 1/Ergebnis!
- 2 Stueck: R=R1*R2/(R1+R2)
- R ges < kleinster R
-Knoten: I rein = I raus (Ladungserhaltung)
-Masche: U Quelle=U1+U2+.. (Energieerhaltung)
-Haushalt: parallel, 230V 50Hz, FI ab 30mA
+ERKLÄRAUFGABE („Erkläre“, „Begründe“, „Warum“):
+1. Welches Prinzip steckt dahinter? (Induktion, Lenz, Lorentzkraft, Energieerhaltung, Ohm …)
+2. Antwort als KETTE Ursache → Wirkung, Schritt für Schritt.
+3. Fachbegriffe benutzen.
+4. Mit Energie abschließen: wohin geht die Energie? (meist Wärme oder elektrische Energie)
 
-3 E-FELD
-gleich: abstossen, ungleich: anziehen
-Feldlinien + nach -, kreuzen nie
-Coulomb: F=k*Q1*Q2/r^2, k=8.99e9
-2x Abstand -> 1/4 Kraft
-E=F/q (N/C = V/m)
-Punktladung: E=k*Q/r^2
-Platten: E=U/d (homogen)
-Herleitung: q*E*d=q*U
-Metall innen feldfrei (Faraday-Kaefig)
+SIGNALWÖRTER:
+• „mithilfe der Lenzschen Regel“ → Bewegung → Flussänderung → Induktionsstrom/Wirbelströme → wirkt Ursache entgegen → bremst → Energie wird Wärme
+• „warum KEINE Wirkung“ → meist: es ändert sich nichts → keine Induktion
+• „was passiert, wenn langsamer/schneller/doppelt …“ → in die Formel schauen: steht die Größe im Zähler (mehr → mehr) oder Nenner (mehr → weniger)? Hoch 2? (doppelt → 4-fach bzw. ¼)
+• „vergleiche“ → beide Werte nennen + welcher größer + WARUM
+• „Energieumwandlung“ → welche Energie geht REIN, welche kommt RAUS
+• „Richtung der Kraft/des Stroms“ → Drei-Finger-Regel (rechte Hand, UVW) bzw. Lenz
+• „nenne ein Gerät/Beispiel“ → Alltagsbeispiel (E-Auto, Dynamo, Achterbahn, Touchscreen, Steckdose)
 
-4 KONDENSATOR
-C=Q/U  Q=C*U  U=Q/C (Farad)
-C=e0*er*A/d
-e0=8.85e-12, Luft er=1
-W=0.5*C*U^2
-A gross / d klein -> C gross
-Isolator: C neu=er*C, E neu=E/er
-Kreis: A=pi*r^2, r=Durchmesser/2 !
-cm:100=m  mm:1000=m
-p=e-12 n=e-9 u=e-6 m=e-3 k=e3
+━━ 1 GRUNDBEGRIFFE ━━
+Ladung Q [C]: + und −. Gleiche stoßen sich ab, ungleiche ziehen sich an.
+Elementarladung e = 1,602·10⁻¹⁹ C. Elektron −e, Proton +e.
+Ladungserhaltung: Ladung geht nie verloren, wird nur getrennt/verschoben.
+Spannung U [V] = Energie pro Ladung: U = W/Q, 1 V = 1 J/C. Ladungstrennung braucht Arbeit.
+Wasserbild: Spannung = Druck/Höhenunterschied (Pumpe), Strom = Wasser pro Sekunde, Widerstand = enges Rohr, Ladung = Wassermenge.
 
-5 MAGNETFELD
-Strom macht Magnetfeld (Ringe um Draht)
-Rechte Hand: Daumen=Strom(+ nach -), Finger=Feld
-Spule=Elektromagnet, Eisen verstaerkt
-Feldlinien aussen N->S, immer geschlossen
-LORENTZKRAFT: Magnet schubst Strom
-UVW rechte Hand:
- Daumen=Strom, Zeige=Feld, Mittel=Kraft
-F=B*I*s (Draht)  F=q*v*B (Teilchen)
-parallel zum Feld: F=0
-Kreisbahn: r=m*v/(q*B)
-Draht: B=mu0*I/(2*pi*r)
-Spule: B=mu0*mur*N*I/l, mu0=4*pi*e-7
-B in Tesla: 1T=1N/(A*m)
+━━ 2 STROMKREIS ━━
+Strom fließt nur im geschlossenen Kreis (Quelle → Leiter → Verbraucher → zurück).
+I = Q/t [A = C/s]
+Elektronen fließen − → +, technische Stromrichtung + → −.
+Amperemeter IN REIHE (kleiner Innenwiderstand), Voltmeter PARALLEL (großer Innenwiderstand).
+Ohmsches Gesetz: U = R·I → I = U/R, R = U/I
+Ohmsch = R konstant (bei konst. Temperatur): doppelte U → doppelter I, Gerade durch Ursprung im U-I-Diagramm.
+Glühlampe nicht ohmsch: heiß → R steigt.
+Drahtwiderstand: R = ρ·l/A (lang + dünn → großes R)
+ρ bei 20 °C: Silber 1,6·10⁻⁸, Kupfer 1,7·10⁻⁸, Alu 2,7·10⁻⁸ Ω·m
+Metall: warm → R steigt. Halbleiter: warm → R sinkt meist. Supraleiter: sehr kalt → R = 0.
+Wirkungen des Stroms: Wärme, Licht, Magnetismus, chemisch (Elektrolyse = Zerlegung durch Strom; in Flüssigkeiten leiten Ionen). Akku: lädt elektrische → chemische Energie.
+„Stromverbrauch“ gibt es nicht: Strom fließt zurück, nur Energie wird umgewandelt.
 
-6 INDUKTION
-NUR AENDERUNG des Magnetfelds macht Spannung!
-Magnet ruht -> nichts. Schneller -> mehr
-Phi=B*A*cos(a)
-U=-N*dPhi/dt
-bewegter Draht: U=v*B*s
-LENZ: induz. Strom wirkt Ursache ENTGEGEN
- (sonst Energie aus dem Nichts)
-Wirbelstroeme in Metall -> bremsen -> Waerme
-Platte mit Schlitzen -> kaum Bremse
+━━ 3 SCHALTUNGEN ━━
+REIHE (hintereinander, ein Weg):
+ I überall gleich
+ U teilt sich: U = U₁ + U₂ + U₃
+ R = R₁ + R₂ + R₃ (größer als jeder einzelne)
+ ein Gerät kaputt → alles aus
+ größerer R bekommt mehr Spannung (U₁ = R₁·I)
+PARALLEL (nebeneinander, mehrere Wege):
+ U überall gleich (= Quellspannung)
+ I teilt sich: I = I₁ + I₂ + I₃
+ 1/R = 1/R₁ + 1/R₂ + 1/R₃ → am Ende R = 1/Ergebnis!
+ 2 Widerstände: R = R₁·R₂/(R₁+R₂)
+ R_ges < kleinster Einzelwiderstand
+ kleinster R bekommt den größten Strom (Iₙ = U/Rₙ)
+ ein Gerät kaputt → Rest läuft (Haushalt)
+KIRCHHOFF:
+ Knotenregel: Σ I rein = Σ I raus (aus Ladungserhaltung)
+ Maschenregel: U_Quelle = Summe der Teilspannungen (aus Energieerhaltung)
+Spannungsteiler/Potentiometer: einstellbare Teilspannung abgreifen.
+Solarzellen: in Reihe → mehr U, parallel → mehr I.
 
-7 MOTOR / GENERATOR
-Motor: elektr. -> Bewegung (Lorentzkraft)
- Kommutator polt jede halbe Drehung um
-Generator: Bewegung -> elektr. (Induktion)
- Lenz bremst -> man muss Arbeit leisten
-Beides: E-Auto (Bremsen=Generator)
-U=U0*sin(w*t), U0=B*A*w
-w=2*pi/T=2*pi*f, T=1/f
-Ueff=U0/sqrt(2), Ieff=I0/sqrt(2)
-P=Ueff*Ieff=0.5*U0*I0
-Steckdose 230V eff, 325V Spitze, 50Hz
-Schleifringe=Wechselspannung
-Kommutator=pulsierende Gleichspannung
+━━ 4 ENERGIE, LEISTUNG, HAUSHALT ━━
+P = U·I = I²·R = U²/R [W]   (Leistung = wie schnell)
+E = P·t = U·I·t [J = W·s]   (Energie = wie viel)
+1 kWh = 3,6·10⁶ J. Für kWh: P in kW, t in h.
+Glühlampe: nur ca. 5 % Licht, Rest Wärme.
+Haushalt: 230 V, 50 Hz, alle Geräte parallel.
+ Außenleiter L1/L2/L3 (braun, schwarz, grau), Neutralleiter N (blau), Schutzleiter PE (grün-gelb)
+ Sicherung: trennt bei Kurzschluss/Überlast, schützt Leitungen
+ Schutzleiter: leitet Strom bei defektem Metallgehäuse zur Erde
+ FI-Schalter: vergleicht hin- und rückfließenden Strom, schaltet bei 30 mA Differenz ab (Knotenregel!)
+ Gefahr: > 50 V und > 40 mA höchst gefährlich, 30 mA können tödlich sein
+ 5 Sicherheitsregeln: abschalten · gegen Wiedereinschalten sichern · Spannungsfreiheit feststellen · erden und kurzschließen · benachbarte Teile abdecken
 
-8 ENERGIE
-Energie wird nur umgewandelt
-Kraftwerk: Turbine dreht Generator
-Solarzelle: Licht direkt zu Strom
-eta=E nutz/E zu
- Wasser ~90%, Waerme ~40%, KWK bis 90%
-erneuerbar: Sonne Wind Wasser Biomasse Erdwaerme
-fossil: Kohle Oel Gas (CO2, endlich)
-Uran: kein CO2, aber Atommuell
-AT: ~60% Strom aus Wasserkraft, kein AKW
-Speicher: Pumpspeicher, Akku, Power-to-Gas
-Primaer(Natur)->Sekundaer(Strom)->Nutzenergie
-PV: Reihe->mehr U, parallel->mehr I
- Wechselrichter macht Wechselstrom
-Solarkonstante 1.4 kW/m2
+━━ 5 ELEKTRISCHES FELD ━━
+Feld = Raum um eine Ladung, in dem andere Ladungen eine Kraft spüren (ohne Berührung).
+Coulomb: F = k·Q₁·Q₂/r²,  k = 1/(4πε₀) ≈ 8,99·10⁹ N·m²/C²
+ doppelter Abstand → ¼ Kraft, dreifacher → ⅑. Doppelte Ladung → doppelte Kraft.
+ wie Gravitationsgesetz, aber auch Abstoßung möglich.
+Feldstärke: E = F/q [N/C = V/m] (Kraft pro Probeladung)
+Punktladung: E = k·Q/r²
+Feldlinien: von + nach −, kreuzen sich nie, dicht = stark, elektrostatisch nie geschlossen, stehen senkrecht auf Metalloberflächen. Felder addieren sich als Vektoren.
+Homogenes Feld (Plattenkondensator, parallele Linien): E = U/d
+ Herleitung: W = F·d = q·E·d und W = q·U → E = U/d
+Äquipotentialflächen: senkrecht zu Feldlinien, Verschieben darauf kostet keine Arbeit. Spannung = Potentialdifferenz.
+Influenz: Metall im Feld → Elektronen verschieben sich, Inneres feldfrei → Faraday-Käfig (Auto bei Gewitter).
+Luft schlägt durch ab ca. 3 kV/mm (Funke, Blitz). Erdfeld ca. 130 V/m.
+Piezoeffekt: Druck auf Quarz → Spannung (Feuerzeug).
 
-9 PROBEFRAGEN
-Kond: r=0.012 d=0.0015 A=4.52e-4
- C=2.67e-12 F, U=Q/C=4.5 V
-Parallel 10/5/20 Ohm an 12V:
- 1/R=0.35 -> R=2.86 Ohm (Reihe 35)
- I=12/R: 1.2 / 2.4 / 0.6 -> ges 4.2 A
-Scheibe a) Drehung -> Aenderung ->
- Wirbelstroeme -> Lenz: gegen Drehung
- -> bremst -> Waerme
-b) Feld ueberall gleich -> keine Aenderung
- -> keine Induktion -> keine Bremse
-c) langsam -> langsame Aenderung ->
- schwache Wirbelstr. -> Bremse kleiner,
- Stillstand = 0
-Motor el->Bewegung, Generator Bewegung->el
- beides: E-Auto
+━━ 6 KONDENSATOR ━━
+2 Platten, nicht verbunden; speichert Ladung und Energie. Innen homogenes Feld.
+C = Q/U [F = C/V] → Q = C·U, U = Q/C
+C = ε₀·εᵣ·A/d,  ε₀ = 8,854·10⁻¹² F/m, Luft/Vakuum εᵣ = 1, A = Fläche EINER Platte
+ A doppelt → C doppelt · d doppelt → C halb · Isolator (εᵣ > 1) → C größer
+E = U/d,  E = Q/(ε₀·A)
+Energie: W = ½·C·U²
+Dielektrikum (Isolator): Dipole richten sich aus (Orientierungspolarisation) oder entstehen (Verschiebungspolarisation) → Gegenfeld → E' = E/εᵣ, C' = εᵣ·C
+Rechenweg: Einheiten in m → A berechnen (Rechteck a·b, Kreis π·r², r = Durchmesser/2) → C = ε₀·εᵣ·A/d → Q = C·U oder U = Q/C
+Pikofarad pF = 10⁻¹² F. Anwendung: Touchscreen, Touch-Tasten (Finger ändert C), Nervenzellmembran.
 
-TR-Tipp: 8.85e-12 = 8.85 EXP -12
+━━ 7 MAGNETFELD UND LORENTZKRAFT ━━
+Strom erzeugt Magnetfeld: Feldlinien = Kreise um den Draht.
+ Richtung: Rechtsschraubenregel / rechte Faust: Daumen = techn. Strom (+ → −), Finger = Feldrichtung
+ B = μ₀·I/(2π·r),  μ₀ = 4π·10⁻⁷ T·m/A
+Spule: Felder addieren sich, innen homogen, wirkt wie Stabmagnet (Elektromagnet)
+ B = μ₀·μᵣ·N·I/l (mehr Windungen N, mehr I → stärker). Eisenkern ×100 bis ×1000. Restmagnetismus = Remanenz.
+Magnetische Feldlinien: außen N → S, immer geschlossen, keine Einzelpole.
+LORENTZKRAFT: bewegte Ladung/Strom im Magnetfeld wird seitlich abgelenkt (ruhende Ladung: keine Kraft).
+ Draht: F = I·s·B (s = Länge im Feld, Strom ⟂ Feld) – Buch nennt das auch Lorentzkraft
+ Teilchen: F = q·v·B,  allgemein F = q·v·B·sin α. Parallel zum Feld → F = 0, senkrecht → maximal.
+ Definition: B = F/(I·s), 1 T = 1 N/(A·m)
+ UVW-Regel rechte Hand: Daumen = Ursache (Strom, + Ladung), Zeigefinger = Vermittlung (Feld N→S), Mittelfinger = Wirkung (Kraft). Elektronen: Kraft umgekehrt.
+ Kraft ⟂ Geschwindigkeit → ändert nur Richtung, nicht Tempo → Kreisbahn: r = m·v/(q·B)
+ schräg zum Feld → Schraubenbahn (für r zählt v senkrecht zum Feld)
+Massenspektrometer: v = √(2qU/m), r = √(2mU/(qB²)) → aus r die Masse.
+Polarlicht: Sonnenwind-Teilchen auf Schraubenbahnen zu den Polen.
+Parallele Leiter: gleiche Stromrichtung → Anziehung, entgegengesetzt → Abstoßung. F = μ₀·I₁·I₂·s/(2π·r). Alte Ampere-Definition: 1 A, 1 m Abstand → 2·10⁻⁷ N pro m.
+Elektromotor beruht auf der Lorentzkraft.
+
+━━ 8 INDUKTION ━━
+KERNSATZ: Nur eine ÄNDERUNG des Magnetfelds (Flusses) in einer Spule/Leiterschleife erzeugt Spannung.
+ Magnet ruht → nichts · hinein → Spannung · heraus → umgekehrte Spannung · schneller → mehr Spannung · mehr Windungen → mehr Spannung
+Bewegter Draht: Lorentzkraft drückt Elektronen an ein Ende → Spannung. Gleichgewicht q·v·B = q·E →
+ U_ind = v·B·s
+ → Induktion ist eigentlich Lorentzkraft auf die Elektronen im bewegten Leiter.
+Leiterschleife ganz im homogenen Feld verschoben → KEINE Spannung. Nur beim Hinein-/Herausbewegen (Fläche im Feld ändert sich).
+Magnetischer Fluss: Φ = B·A (Fläche ⟂ Feld), schräg: Φ = B·A·cos α [Wb = T·m²]
+Fluss ändert sich durch: B ändert sich, Fläche im Feld ändert sich, Drehung (Winkel).
+Induktionsgesetz: U_ind = −N·ΔΦ/Δt (Buch: −N·dΦ/dt). Egal ob Magnet oder Leiter bewegt.
+LENZSCHE REGEL: Der Induktionsstrom wirkt seiner Ursache ENTGEGEN (das Minus im Gesetz).
+ Grund: Energieerhaltung. Würde er helfen, gäbe es Energie aus dem Nichts. → Man muss Arbeit verrichten, diese wird zu elektrischer Energie.
+ Beispiele: Magnet fällt langsam durch Kupferrohr · Thomsonscher Ring springt weg · Leiterschaukel im geschlossenen Kreis wird gebremst
+WIRBELSTRÖME: in massivem Metall, das sich durch ein UNGLEICHMÄSSIGES Feld bewegt (oder bei Feldänderung) → Kreisströme → bremsen (Lenz) → Bewegungsenergie wird Wärme.
+ Bremskraft hängt von der Geschwindigkeit ab: schnell → stark, langsam → schwach, Stillstand → 0 (darum zusätzlich Reibungsbremse nötig)
+ geschlitzte Platte → kaum Wirbelströme → kaum Bremse (Waltenhofensches Pendel)
+ Anwendung: Wirbelstrombremse (Busse, LKW, Züge, Achterbahn) – verschleißfrei, keine Reibung
+
+━━ 9 MOTOR, GENERATOR, WECHSELSTROM ━━
+Gleicher Aufbau: Spule dreht sich im Magnetfeld. Unterschied = Richtung der Energieumwandlung.
+MOTOR: elektrische → mechanische Energie. Prinzip: Lorentzkraft auf die Spule. Kommutator (Polwender) polt nach jeder halben Drehung um. Wirkungsgrad > 90 %.
+GENERATOR: mechanische → elektrische Energie (Wasser, Dampf, Wind). Prinzip: Induktion. Lenz: Strom bremst die Drehung → mehr Strom entnehmen = schwerer drehen.
+Beides möglich: E-Auto (Fahren = Motor, Bremsen = Generator, Rekuperation), Pumpspeicherkraftwerk.
+Wechselspannungsgenerator:
+ Φ = B·A·cos(ω·t),  ω = 2π/T = 2π·f
+ U(t) = B·A·ω·sin(ω·t) = U₀·sin(ω·t),  Scheitelspannung U₀ = B·A·ω (·N bei N Windungen)
+ abgegriffen über 2 Schleifringe → Wechselspannung
+ geteilter Ring (Kommutator) → pulsierende Gleichspannung
+ Spannung = 0, wenn Spule quer zum Feld (max. Fluss, keine Änderung); maximal, wenn parallel (schnellste Änderung)
+Wechselstrom: I(t) = U(t)/R = (U₀/R)·sin(ω·t). Strom in der Spule erfährt Lorentzkraft F = I·s·B → bremst (Lenz).
+Ohmscher Widerstand: Strom und Spannung IN PHASE, R frequenzunabhängig.
+Leistung: P(t) = U₀·I₀·sin²(ωt), Mittelwert P = ½·U₀·I₀ = U_eff·I_eff
+Effektivwerte: U_eff = U₀/√2,  I_eff = I₀/√2 (gleiche Leistung wie Gleichstrom). Angaben sind immer Effektivwerte.
+Steckdose: 230 V eff., Spitze 230·√2 ≈ 325 V, f = 50 Hz, T = 1/f = 0,02 s
+Transformator: Wechselspannung hoch/runter. Fernleitung mit Hochspannung → weniger Verlust.
+
+━━ 10 ENERGIEVERSORGUNG ━━
+Energieerhaltung: Energie wird nicht erzeugt/verbraucht, nur umgewandelt; ein Teil wird schlecht nutzbare Wärme.
+Wirkungsgrad η = E_nutz/E_zugeführt (z. B. 40/100 = 40 %)
+Primärenergie (Natur: Öl, Kohle, Gas, Uran, Wasser, Wind, Sonne) → Sekundärenergie (Strom, Benzin, Fernwärme) → Nutzenergie (Licht, Wärme, Bewegung)
+Kraftwerk: Energieträger → Turbine → Generator (Induktion) → Trafo → Hochspannungsnetz
+ Wärmekraftwerk: chemisch/Kern → Wärme → Dampf → Bewegung → elektrisch
+ Ausnahme Photovoltaik: Licht direkt → Strom (kein Generator)
+Wirkungsgrade: Wasserkraft ca. 90 %, Wärmekraftwerk ca. 40 %, mit Kraft-Wärme-Kopplung (Abwärme als Fernwärme) bis 90 %, Elektromotor > 90 %, Parabolrinne ca. 20 %.
+ÖSTERREICH:
+ Energiebedarf 2023: 349,3 TWh (1257 PJ), seit 1970 verdoppelt, viel importiert
+ Strom = 21,5 % des Energiebedarfs; Strombedarf seit 1970 verdreifacht (2023: 74 500 GWh), ca. 90 % heimisch
+ Stromerzeugung: ca. 60 % Wasser, 21 % Wärmekraft, 19 % Wind/PV/Geothermie, KEINE Kernkraft
+ 2022 erneuerbar: 33,8 % der Gesamtenergie, 74,7 % des Stroms
+ Wind v. a. nördliches Burgenland, Weinviertel. Geothermie: Altheim, Bad Blumau.
+ Wärmepumpe: −40 bis 50 % Heizenergie, klimaneutral nur mit CO₂-freiem Strom. Standby kostet Energie.
+NETZ: Hochspannung 110/220/380 kV, Verbundbetrieb (Kraftwerke laufend an Bedarf angepasst), 50 Hz, europaweit verbunden. Strom verteilt sich nach Kirchhoff → Ökostrom-Kunde bekommt nicht „genau diesen“ Strom, Anbieter speist die Menge ein.
+WELT: Erdöl 29,5 %, Kohle 27,2 %, Erdgas 23,6 %, Erneuerbare + Müll 14,7 %, Kern 5,0 %. Bedarf 1973–2021 mehr als verdoppelt.
+FOSSIL: begrenzt, Umweltschäden (Tankerunfälle), CO₂ → Treibhauseffekt (CO₂ seit 1750 ca. +50 %), Versorgungssicherheit (Gas, seit 2022).
+KERNENERGIE: Kernspaltung von Uran → Dampf. Kein CO₂ im Betrieb, aber Uran begrenzt, Endlager ungeklärt, Unfallrisiko.
+ERNEUERBAR (regenerativ = füllt sich von selbst wieder auf):
+ Wind: wichtigster Ersatz; Nachteile Landschaft, Lärm, Vögel; Offshore im Meer
+ Wasser: Speicher- (Gebirge), Lauf- (Flüsse), Gezeitenkraftwerk; angetrieben von der Sonne (Wasserkreislauf)
+ Biomasse: fest (Holz, Pellets), flüssig (Biotreibstoff), gasförmig (Biogas = Methan)
+ Erdwärme oberflächennah: konstante Temperatur, Wärmepumpe; tief: pro 100 m ca. +3 °C, 30 % Entstehungswärme, 70 % radioaktiver Zerfall, wetterunabhängig
+ Sonne: Solarkonstante ca. 1,4 kW/m² (über Atmosphäre); Österreich ca. 1100 kWh/m² pro Jahr (≈ 3 kWh/m² pro Tag)
+  Photovoltaik: Halbleiter, Licht → Strom, Wechselrichter → Wechselstrom
+  Solarthermie: Kollektor, dunkler Absorber → Warmwasser
+  Parabolrinne: Spiegel → Öl ca. 400 °C → Dampf. Solarturm: viele Spiegel → Turm
+PROBLEM Wind/Sonne schwanken → Smart Grid (Erzeuger, Speicher, Verbraucher vernetzt) + Speicher: Pumpspeicher, Batterien/E-Auto-Akkus, Power-to-Gas (Strom → Methan)
+
+━━ 11 EINHEITEN, VORSÄTZE, KONSTANTEN ━━
+U V · I A · R Ω · Q C · P W · E J/kWh · C F · E-Feld V/m = N/C · B T · Φ Wb · f Hz
+Vorsätze: p 10⁻¹² · n 10⁻⁹ · µ 10⁻⁶ · m 10⁻³ · k 10³ · M 10⁶ · G 10⁹ · T 10¹²
+Umrechnen: 1 cm = 0,01 m · 1 mm = 0,001 m · 1 cm² = 10⁻⁴ m² · 1 mm² = 10⁻⁶ m² · 1 h = 3600 s · 1 kWh = 3,6·10⁶ J
+Konstanten: e = 1,602·10⁻¹⁹ C · ε₀ = 8,854·10⁻¹² F/m · k = 8,99·10⁹ N·m²/C² · μ₀ = 4π·10⁻⁷ T·m/A
+Kreis: A = π·r² (r = Durchmesser/2), Umfang 2πr
+Taschenrechner: 8,85·10⁻¹² → 8.85 EXP −12 (bzw. ×10ˣ)
