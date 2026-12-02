@@ -1,400 +1,333 @@
 PHYSIK 7C – SPICKZETTEL
 
-INHALT
-0 Vorgehen bei Aufgaben
-1 Strom und Widerstand
-2 Reihe und Parallel
-3 Leistung und Energie
-4 Elektrisches Feld
-5 Kondensator
-6 Magnetfeld und Lorentzkraft
-7 Induktion und Lenz
-8 Motor, Generator, Wechselstrom
-9 Energieversorgung
-10 Einheiten und Konstanten
+══════════════════════════
+ALLE FORMELN: WAS IST WAS, WANN BRAUCHE ICH SIE?
+══════════════════════════
 
+STROM
+U = R · I   (I = U : R, R = U : I)
+ U = Spannung [V], R = Widerstand [Ω], I = Strom [A]
+ → wenn 2 von U, R, I gegeben sind
 
-═══ 0 VORGEHEN BEI AUFGABEN ═══
+I = Q : t
+ Q = Ladung [C], t = Zeit [s]
+ → wenn Ladung und Zeit gegeben sind
 
-RECHENAUFGABE
-1. Thema erkennen:
-   2 Platten → Kondensator
-   Widerstände → Reihe/Parallel
-   Draht im Magnet → Lorentzkraft
-   Bewegung/Änderung → Induktion
-2. Gegeben und gesucht notieren
-3. In Grundeinheiten umrechnen
-   (m, A, s, W)
-4. Passende Formel wählen, umstellen
-5. Einsetzen, rechnen, Einheit
-6. Prüfen: Ist das sinnvoll?
-7. Antwortsatz
+REIHE UND PARALLEL
+R = R₁ + R₂ + R₃
+ → Gesamtwiderstand in Reihe
+1/R = 1/R₁ + 1/R₂ + 1/R₃  → am Ende 1 : Ergebnis!
+ → Gesamtwiderstand parallel
+I = I₁ + I₂ + I₃
+ → Gesamtstrom parallel (Knotenregel)
+U = U₁ + U₂ + U₃
+ → Spannungen in Reihe (Maschenregel)
 
-ERKLÄRAUFGABE
-1. Welches Prinzip? (Ohm, Lorentz,
-   Induktion, Lenz, Energieerhaltung)
-2. Als Kette: Ursache → Wirkung
-3. Fachbegriffe verwenden
-4. Am Ende: Wohin geht die Energie?
-
-SIGNALWÖRTER
-„mit Lenz erklären“
- → Bewegung → Flussänderung
- → Induktionsstrom → wirkt der
-   Ursache entgegen → bremst → Wärme
-„warum keine Wirkung?“
- → es ändert sich nichts
- → keine Induktion
-„was passiert, wenn doppelt/langsamer?“
- → in die Formel schauen:
-   Zähler: mehr → mehr
-   Nenner: mehr → weniger
-   hoch 2: doppelt → 4-fach / ¼
-„vergleiche“
- → beide Werte + größer/kleiner + warum
-„Energieumwandlung“
- → welche Energie rein, welche raus
-
-FALLEN
-– Radius = Durchmesser / 2
-– Parallel: am Ende Kehrwert nehmen
-– cm, mm, mA umrechnen
-– 10⁻¹² mit EXP-Taste eingeben
-
-
-═══ 1 STROM UND WIDERSTAND ═══
-
-IDEE
-Spannung U drückt (wie eine Pumpe)
-Strom I fließt (Wasser pro Sekunde)
-Widerstand R bremst (enges Rohr)
-
-FORMELN
-U = R · I
-I = U / R
-R = U / I
-I = Q / t
-U = W / Q
-R = ρ · l / A   (Draht)
-
-MERKEN
-– Strom nur im geschlossenen Kreis
-– Technische Stromrichtung: + → −
-  (Elektronen: − → +)
-– Strom wird nicht verbraucht,
-  nur Energie wird umgewandelt
-– Ohmsch: R bleibt gleich
-  → doppelte U = doppelter I
-– Glühlampe nicht ohmsch
-  (heiß → R steigt)
-– Draht lang und dünn → R groß
-– Amperemeter in Reihe
-  Voltmeter parallel
-– Elementarladung e = 1,602·10⁻¹⁹ C
-
-
-═══ 2 REIHE UND PARALLEL ═══
-
-REIHE (hintereinander)
-– I überall gleich
-– U teilt sich auf
-– R = R₁ + R₂ + R₃
-– R ges ist größer als jeder einzelne
-– Ein Teil kaputt → alles aus
-
-PARALLEL (nebeneinander)
-– U überall gleich
-– I teilt sich auf
-– 1/R = 1/R₁ + 1/R₂ + 1/R₃
-  → am Ende R = 1 / Ergebnis
-– Nur 2 Stück: R = R₁·R₂ / (R₁+R₂)
-– R ges ist kleiner als der kleinste
-– Kleinster R → größter Strom
-– Ein Teil kaputt → Rest geht weiter
-  (so im Haushalt)
-
-KIRCHHOFF
-Knotenregel: I rein = I raus
- (Ladungserhaltung)
-Maschenregel: U Quelle = U₁ + U₂ + …
- (Energieerhaltung)
-
-
-═══ 3 LEISTUNG UND ENERGIE ═══
-
-IDEE
-Leistung = wie schnell (Watt)
-Energie = wie viel (Joule, kWh)
-
-FORMELN
+LEISTUNG UND ENERGIE
 P = U · I
-P = I² · R = U² / R
+ P = Leistung [W]
+ → wie stark ein Gerät ist
 E = P · t
+ E = Energie [J oder kWh], t = Zeit [s oder h]
+ → wie viel Energie verbraucht wurde (Stromrechnung)
 
-MERKEN
-– 1 kWh = 3,6·10⁶ J
-– Für kWh: P in kW, t in Stunden
-– Haushalt: 230 V, 50 Hz, parallel
-– FI-Schalter: schaltet bei 30 mA
-  Unterschied ab (Knotenregel)
-– Sicherung: schützt die Leitungen
+ELEKTRISCHES FELD
+F = k · Q₁ · Q₂ : r²
+ F = Kraft [N], Q₁, Q₂ = Ladungen [C], r = Abstand [m], k = 8,99 · 10⁹
+ → Kraft zwischen zwei Ladungen
+E = F : q
+ E = Feldstärke [V/m], q = Ladung [C]
+ → Feldstärke, wenn Kraft und Ladung gegeben
+E = U : d
+ d = Abstand der Platten [m]
+ → Feldstärke zwischen zwei Platten
 
-
-═══ 4 ELEKTRISCHES FELD ═══
-
-IDEE
-Ladungen wirken über ein Feld
-aufeinander, ohne Berührung.
-Gleich → abstoßen
-Ungleich → anziehen
-
-FORMELN
-F = k · Q₁ · Q₂ / r²   (Coulomb)
-E = F / q              (Feldstärke)
-E = U / d              (zw. Platten)
-
-MERKEN
-– k = 8,99·10⁹ N·m²/C²
-– Doppelter Abstand → ¼ Kraft
-– Feldlinien: von + nach −
-  kreuzen sich nie
-  dicht = starkes Feld
-– Zwischen Platten: homogen
-  (parallele Linien, überall gleich)
-– E = U/d kommt aus
-  q·E·d = q·U (zwei Formeln für Arbeit)
-– Metall innen feldfrei
-  → Faraday-Käfig (Auto, Gewitter)
-– Einheit E: V/m = N/C
-
-
-═══ 5 KONDENSATOR ═══
-
-IDEE
-Zwei Platten, die sich nicht berühren.
-Speichert Ladung und Energie.
-C = wie viel Ladung pro Volt passt.
-
-FORMELN
-C = Q / U
-Q = C · U
-U = Q / C
-C = ε₀ · εᵣ · A / d
+KONDENSATOR
+C = Q : U   (Q = C · U, U = Q : C)
+ C = Kapazität [F], Q = Ladung [C], U = Spannung [V]
+ → wenn 2 von C, Q, U gegeben sind
+C = ε₀ · εᵣ · A : d
+ ε₀ = 8,85 · 10⁻¹² (fest), εᵣ = 1 bei Luft, A = Fläche einer Platte [m²], d = Abstand [m]
+ → Kapazität aus Größe und Abstand der Platten
+A = π · r²
+ r = Radius = Durchmesser : 2
+ → Fläche einer runden Platte
 W = ½ · C · U²
+ W = gespeicherte Energie [J]
+ → Energie im Kondensator
 
-MERKEN
-– ε₀ = 8,854·10⁻¹² F/m
-– Luft: εᵣ = 1
-– A = Fläche einer Platte
-– Größere Fläche → C größer
-– Kleinerer Abstand → C größer
-– Isolator dazwischen: C' = εᵣ · C
-
-RECHENWEG
-1. Alles in Meter
-2. Fläche: Rechteck a·b
-   Kreis π·r² (r = Durchmesser/2)
-3. C = ε₀ · εᵣ · A / d
-4. Dann Q = C·U oder U = Q/C
-
-
-═══ 6 MAGNETFELD UND LORENTZKRAFT ═══
-
-IDEE
-1. Strom macht ein Magnetfeld
-2. Magnetfeld schubst Strom zur Seite
-   (Lorentzkraft → Elektromotor)
-
-FORMELN
-F = B · I · s      (Draht)
-F = q · v · B      (Teilchen)
-r = m · v / (q·B)  (Kreisbahn)
-
-RICHTUNGEN (rechte Hand)
-Feld um Draht:
- Daumen = Strom, Finger = Feld
-Lorentzkraft (UVW):
- Daumen = Strom (Ursache)
- Zeigefinger = Feld N → S (Vermittlung)
- Mittelfinger = Kraft (Wirkung)
-
-MERKEN
-– Feldlinien: Kreise um den Draht
-– Spule = Elektromagnet
-  Eisenkern verstärkt
-– Magnetfeldlinien außen N → S,
-  immer geschlossen
-– Strom parallel zum Feld → F = 0
-– Ruhende Ladung → keine Kraft
-– Lorentzkraft ändert nur die
-  Richtung, nicht das Tempo
-  → Teilchen fliegen im Kreis
-– B in Tesla: 1 T = 1 N/(A·m)
-
-
-═══ 7 INDUKTION UND LENZ ═══
-
-IDEE
-Nur eine ÄNDERUNG des Magnetfelds
-erzeugt Spannung.
-
-FORMELN
-Φ = B · A          (Fluss)
-U = −N · ΔΦ / Δt   (Induktion)
-U = v · B · s      (bewegter Draht)
+MAGNETFELD
+F = B · I · l
+ B = Stärke des Magnetfelds [T], I = Strom [A], l = Länge des Drahts im Feld [m]
+ → Kraft auf einen Draht im Magnetfeld (Lorentzkraft)
+F = q · v · B
+ q = Ladung [C], v = Geschwindigkeit [m/s]
+ → Lorentzkraft auf ein einzelnes Teilchen
 
 INDUKTION
-– Magnet ruht → nichts
-– Magnet rein → Spannung
-– Magnet raus → umgekehrt
-– Schneller → mehr Spannung
-– Mehr Windungen → mehr Spannung
-– Schleife ganz im gleichen Feld
-  verschoben → keine Spannung
-– Eigentlich: Lorentzkraft auf die
-  Elektronen im bewegten Draht
+Φ = B · A
+ Φ = magnetischer Fluss [Wb], A = Fläche [m²]
+ → wie viel Magnetfeld durch eine Spule geht
+U = −N · ΔΦ : Δt
+ N = Windungen, ΔΦ = Änderung des Flusses, Δt = Zeit der Änderung [s]
+ → induzierte Spannung (Minus = Lenz)
+U = v · B · l
+ v = Geschwindigkeit des Drahts [m/s]
+ → Spannung in einem bewegten Draht
 
-LENZSCHE REGEL
-– Induktionsstrom wirkt seiner
-  Ursache ENTGEGEN (das Minus)
-– Grund: Energieerhaltung
-  (sonst Energie aus dem Nichts)
-– Beispiele: Magnet fällt langsam
-  durch Kupferrohr, Thomson-Ring
+WECHSELSTROM
+U_eff = U₀ : √2
+ U_eff = Effektivwert (Steckdose 230 V), U₀ = Spitzenwert (325 V)
+ → Spitzenwert ↔ Effektivwert umrechnen
+T = 1 : f
+ T = Dauer einer Schwingung [s], f = Frequenz [Hz]
+ → Steckdose: f = 50 Hz, T = 0,02 s
 
-WIRBELSTRÖME
-– In Metallplatten bei Änderung
-– Bremsen die Bewegung (Lenz)
-– Energie wird Wärme
-– Schnell → starke Bremse
-  Langsam → schwach
-  Stillstand → keine
-– Schlitze in Platte → kaum Bremse
-– Wirbelstrombremse: Zug,
-  Achterbahn, LKW, ohne Reibung
-
-
-═══ 8 MOTOR, GENERATOR, WECHSELSTROM ═══
-
-IDEE
-Gleicher Aufbau (Spule + Magnet),
-umgekehrte Energieumwandlung.
-
-MOTOR
-– Elektrisch → Bewegung
-– Prinzip: Lorentzkraft
-– Kommutator polt jede halbe
-  Drehung um
-– Wirkungsgrad über 90 %
-
-GENERATOR
-– Bewegung → elektrisch
-– Prinzip: Induktion
-– Lenz bremst die Drehung
-  → man muss Arbeit verrichten
-
-BEIDES
-E-Auto: Fahren = Motor,
-Bremsen = Generator (Rekuperation)
-
-FORMELN WECHSELSTROM
-U = U₀ · sin(ω·t)
-U₀ = N · B · A · ω
-ω = 2π · f = 2π / T
-T = 1 / f
-U_eff = U₀ / √2
-I_eff = I₀ / √2
-P = U_eff · I_eff
-
-MERKEN
-– Steckdose: 230 V, Spitze 325 V,
-  50 Hz
-– 2 Schleifringe → Wechselspannung
-– Kommutator → Gleichspannung
-– Ohmscher R: U und I in Phase
-– Trafo: Spannung hoch/runter
-– Hochspannung → weniger Verlust
-
-
-═══ 9 ENERGIEVERSORGUNG ═══
-
-IDEE
-Energie wird nur umgewandelt.
-Fast jedes Kraftwerk dreht
-einen Generator.
-
-FORMEL
-η = E_nutz / E_zu   (Wirkungsgrad)
-
-KRAFTWERK
-Energieträger → Turbine →
-Generator → Trafo → Netz
-Ausnahme: Solarzelle (Licht direkt
-zu Strom, kein Generator)
-
-WIRKUNGSGRAD
-Wasserkraft ca. 90 %
-Wärmekraftwerk ca. 40 %
-Mit Kraft-Wärme-Kopplung bis 90 %
-
-ENERGIEFORMEN
-Primär (Natur: Kohle, Wind …)
-→ Sekundär (Strom, Benzin)
-→ Nutzenergie (Licht, Wärme)
-
-ERNEUERBAR
-Sonne, Wind, Wasser,
-Biomasse, Erdwärme
-+ kein CO₂, geht nicht aus
-− Sonne/Wind schwanken
-
-NICHT ERNEUERBAR
-Kohle, Öl, Gas: CO₂, begrenzt
-Uran: kein CO₂, aber Atommüll
-
-ÖSTERREICH
-ca. 60 % Strom aus Wasserkraft
-Keine Atomkraftwerke
-ca. 75 % des Stroms erneuerbar
-
-SPEICHER
-Pumpspeicher, Batterie,
-Power-to-Gas
-Smart Grid: Netz verbindet
-Erzeuger, Speicher, Verbraucher
-
-PHOTOVOLTAIK
-Zellen in Reihe → mehr U
-Parallel → mehr I
-Wechselrichter → Wechselstrom
-
-
-═══ 10 EINHEITEN UND KONSTANTEN ═══
-
-EINHEITEN
-U Volt V        I Ampere A
-R Ohm Ω         Q Coulomb C
-P Watt W        E Joule J
-C Farad F       B Tesla T
-E-Feld V/m      f Hertz Hz
-
-VORSÄTZE
-p = 10⁻¹²   n = 10⁻⁹
-µ = 10⁻⁶    m = 10⁻³
-k = 10³     M = 10⁶
+ENERGIEVERSORGUNG
+η = E_nutz : E_zu
+ η = Wirkungsgrad [%]
+ → wie viel Prozent nützlich ankommen
 
 UMRECHNEN
-1 cm = 0,01 m
-1 mm = 0,001 m
-1 cm² = 10⁻⁴ m²
-1 h = 3600 s
-1 kWh = 3,6·10⁶ J
+1 cm = 0,01 m · 1 mm = 0,001 m · 1 mA = 0,001 A
+1 h = 3600 s · 1 kWh = 3 600 000 J
+p = 10⁻¹² · n = 10⁻⁹ · µ = 10⁻⁶ · m = 10⁻³ · k = 10³
+Taschenrechner: 8,85 · 10⁻¹² → 8.85 EXP (−) 12
 
-KONSTANTEN
-e  = 1,602·10⁻¹⁹ C
-ε₀ = 8,854·10⁻¹² F/m
-k  = 8,99·10⁹ N·m²/C²
-μ₀ = 4π·10⁻⁷ T·m/A
 
-TASCHENRECHNER
-8,85·10⁻¹² → 8.85 EXP −12
+══════════════════════════
+1. STROM, SPANNUNG, WIDERSTAND
+══════════════════════════
+
+Stell dir einen Wasserkreislauf vor: Eine Pumpe drückt Wasser durch ein Rohr.
+
+Spannung U = wie stark die Pumpe drückt → Volt (V)
+Strom I = wie viel Wasser pro Sekunde fließt → Ampere (A)
+Widerstand R = wie eng das Rohr ist → Ohm (Ω)
+Ladung Q = das Wasser selbst → Coulomb (C)
+
+Die Batterie ist die Pumpe. Der Draht ist das Rohr. Eine Lampe ist eine enge Stelle im Rohr.
+
+Das Ohmsche Gesetz sagt nur:
+• Mehr Druck (Spannung) → mehr Wasser fließt (Strom).
+• Engeres Rohr (Widerstand) → weniger Wasser fließt.
+
+U = R · I
+
+Trick zum Umstellen: Zeichne ein Dreieck. Oben U, unten R und I. Halte zu, was du suchst:
+• I gesucht: I = U : R
+• R gesucht: R = U : I
+• U gesucht: U = R · I
+
+Beispiel: 12 V und 4 Ω. Wie viel Strom? I = 12 : 4 = 3 A.
+
+Merksatz: Spannung drückt, Strom fließt, Widerstand bremst.
+
+
+══════════════════════════
+2. REIHE UND PARALLEL
+══════════════════════════
+
+Reihe = hintereinander. Wie eine einspurige Straße mit mehreren Baustellen. Jedes Auto muss durch alle Baustellen.
+• Der Strom ist überall gleich.
+• Die Spannung wird aufgeteilt.
+• Widerstände einfach zusammenzählen: R = R₁ + R₂ + R₃
+• Geht eine Lampe kaputt, ist alles aus.
+
+Parallel = nebeneinander. Wie mehrere offene Kassen im Supermarkt. Jeder nimmt eine Kasse.
+• Die Spannung ist überall gleich.
+• Der Strom wird aufgeteilt.
+• Mehr Wege bedeuten: Es geht leichter durch. Der Gesamtwiderstand wird kleiner als der kleinste einzelne.
+• Geht eine Lampe kaputt, leuchten die anderen weiter (so ist es zu Hause).
+
+Formel parallel:
+1/R = 1/R₁ + 1/R₂ + 1/R₃
+
+So rechnest du: Kehrwerte addieren, dann am Ende nochmal 1 durch das Ergebnis. Das vergessen viele!
+
+Kirchhoff (zwei logische Regeln):
+1. Knotenregel: Was in eine Kreuzung hineinfließt, fließt auch hinaus. 5 A rein = 5 A raus.
+2. Maschenregel: Die Spannung der Batterie wird komplett auf die Geräte aufgeteilt. 12 V Batterie = 4 V + 8 V an zwei Lampen.
+
+Merksatz: In Reihe gleicher Strom, parallel gleiche Spannung.
+
+
+══════════════════════════
+3. LEISTUNG UND ENERGIE
+══════════════════════════
+
+• Leistung P = wie stark ein Gerät ist. Einheit Watt (W).
+• Energie E = wie viel es insgesamt verbraucht hat. Das zahlst du auf der Stromrechnung.
+
+P = U · I
+E = P · t
+
+Beispiel: Ein Föhn mit 2000 W = 2 kW läuft 2 Stunden. E = 2 kW · 2 h = 4 kWh.
+
+Wichtig: Strom wird nicht verbraucht. Die Elektronen kommen alle zurück. Was „verbraucht“ wird, ist Energie. Genauer: Sie wird umgewandelt, z. B. in Licht oder Wärme.
+
+Merksatz: Leistung = wie schnell, Energie = wie viel.
+
+
+══════════════════════════
+4. ELEKTRISCHES FELD
+══════════════════════════
+
+Was ist ein Feld? Ein Magnet zieht einen Nagel an, ohne ihn zu berühren. Genauso ziehen sich Ladungen an oder stoßen sich ab, ohne Berührung. Den Bereich um eine Ladung, in dem man diese Kraft spürt, nennt man elektrisches Feld.
+• Gleiche Ladungen (+ und +) stoßen sich ab.
+• Verschiedene Ladungen (+ und −) ziehen sich an.
+
+Feldlinien sind gezeichnete Pfeile, die das Feld zeigen. Sie gehen immer von Plus nach Minus. Wo sie eng beieinander sind, ist das Feld stark.
+
+Coulombsches Gesetz (die Kraft zwischen zwei Ladungen): Du musst vor allem eins verstehen:
+• Mehr Ladung → stärkere Kraft.
+• Größerer Abstand → viel schwächere Kraft. Doppelter Abstand = nur noch ein Viertel der Kraft.
+
+F = k · Q₁ · Q₂ : r²
+
+Feldstärke E sagt, wie stark das Feld an einer Stelle ist. Zwischen zwei Platten gilt einfach:
+
+E = U : d
+
+U = Spannung, d = Abstand der Platten (in Meter!). Viel Spannung auf kurzem Abstand = starkes Feld.
+
+Merksatz: Ladungen wirken über ein Feld aufeinander, ohne sich zu berühren.
+
+
+══════════════════════════
+5. KONDENSATOR
+══════════════════════════
+
+Was ist das? Zwei Metallplatten, die sich nicht berühren. Dazwischen ist Luft. Legt man Spannung an, sammelt sich auf einer Platte Plus, auf der anderen Minus. Der Kondensator speichert Ladung, wie ein kleiner Akku, der sehr schnell lädt.
+
+Kapazität C = wie viel Ladung er speichern kann. Wie die Größe eines Eimers.
+
+Die zwei Formeln:
+
+C = Q : U
+Daraus: U = Q : C und Q = C · U.
+
+C = ε₀ · εᵣ · A : d
+• ε₀ = 8,85 · 10⁻¹² (eine feste Zahl, einfach einsetzen)
+• εᵣ = 1 bei Luft
+• A = Fläche einer Platte (in m²)
+• d = Abstand der Platten (in m)
+
+Verstehen: Größere Platten → mehr Platz → größeres C. Platten näher zusammen → größeres C.
+
+So rechnest du es (4 Schritte):
+1. Alles in Meter umrechnen: 1,5 mm = 0,0015 m. 1,2 cm = 0,012 m.
+2. Fläche ausrechnen. Bei einem Kreis: A = π · r². r ist der halbe Durchmesser!
+3. In C = ε₀ · εᵣ · A : d einsetzen.
+4. Spannung mit U = Q : C ausrechnen.
+
+Taschenrechner-Tipp: 8,85 · 10⁻¹² tippst du so: 8.85 EXP (−) 12. Die Taste heißt auch ×10ˣ.
+
+Merksatz: Ein Kondensator speichert Ladung; große Platten nah beieinander speichern mehr.
+
+
+══════════════════════════
+6. MAGNETFELD UND LORENTZKRAFT
+══════════════════════════
+
+Hier gibt es nur zwei Ideen:
+
+Idee 1: Strom macht ein Magnetfeld.
+Fließt Strom durch einen Draht, entsteht um den Draht ein Magnetfeld. Es sieht aus wie Ringe um den Draht. Wickelt man den Draht zu einer Spule, wird daraus ein Elektromagnet.
+Richtung: Rechte Hand, Daumen in Stromrichtung (von + nach −). Die gekrümmten Finger zeigen, wie das Magnetfeld herumgeht.
+
+Idee 2: Ein Magnet drückt auf Strom (Lorentzkraft).
+Liegt ein Draht mit Strom zwischen den Polen eines Magneten, wird der Draht zur Seite geschubst. Diese Kraft heißt Lorentzkraft. Damit funktioniert jeder Elektromotor.
+
+Richtung mit der rechten Hand (UVW-Regel):
+• Daumen = Strom (U wie Ursache)
+• Zeigefinger = Magnetfeld, von Nord nach Süd (V wie Vermittlung)
+• Mittelfinger = Kraft (W wie Wirkung)
+Alle drei Finger zeigen in verschiedene Richtungen, wie eine Ecke in einem Würfel.
+
+Größe der Kraft: F = B · I · l (B = Magnetstärke, I = Strom, l = Drahtlänge). Mehr Strom oder stärkerer Magnet → mehr Kraft.
+
+Merksatz: Strom macht Magnetfeld, und Magnetfeld schubst Strom zur Seite.
+
+
+══════════════════════════
+7. INDUKTION UND LENZSCHE REGEL
+══════════════════════════
+
+Induktion = mit einem Magneten Strom machen.
+
+Versuch: Du hast eine Drahtspule mit einem Messgerät.
+• Magnet liegt ruhig in der Spule → nichts passiert.
+• Magnet wird hineingeschoben → Strom fließt.
+• Magnet wird herausgezogen → Strom fließt in die andere Richtung.
+• Schneller bewegen → mehr Strom.
+
+Das Wichtigste: Nicht der Magnet macht Strom, sondern die Veränderung. Es muss sich etwas bewegen oder ändern. Ein ruhender Magnet macht nie Strom.
+
+Lenzsche Regel = die Natur ist stur.
+Der Strom, der durch Induktion entsteht, wehrt sich immer gegen das, was ihn erzeugt hat.
+• Schiebst du den Magneten hinein, drückt er zurück.
+• Ziehst du ihn heraus, hält er ihn fest.
+• Es fühlt sich immer an wie eine Bremse.
+
+Warum? Würde der Strom mithelfen statt bremsen, würde sich alles von selbst immer schneller bewegen. Das wäre Energie aus dem Nichts, und das gibt es nicht.
+
+Wirbelströme: Das gleiche passiert in einer ganzen Metallplatte. Bewegt sie sich durch ein Magnetfeld, entstehen darin kreisförmige Ströme (Wirbelströme). Sie bremsen die Platte. Die Bewegungsenergie wird zu Wärme. So bremsen Achterbahnen und Züge ohne Reibung.
+
+Merksatz: Verändertes Magnetfeld macht Strom, und dieser Strom bremst immer die Ursache.
+
+
+══════════════════════════
+8. MOTOR, GENERATOR, WECHSELSTROM
+══════════════════════════
+
+Motor und Generator sind fast dieselbe Maschine: eine Drahtspule, die sich zwischen Magneten dreht. Der Unterschied ist nur die Richtung:
+
+ELEKTROMOTOR
+• Rein: Strom
+• Raus: Bewegung (Drehen)
+• Warum: Lorentzkraft (Kapitel 6)
+• Beispiel: Ventilator, Bohrmaschine
+
+GENERATOR
+• Rein: Bewegung (Drehen)
+• Raus: Strom
+• Warum: Induktion (Kapitel 7)
+• Beispiel: Fahrraddynamo, Kraftwerk, Windrad
+
+Motor: Strom fließt durch die Spule. Der Magnet schubst die Spule (Lorentzkraft), also dreht sie sich. Ein Bauteil namens Kommutator dreht nach jeder halben Umdrehung den Strom um, damit sie sich immer weiter in dieselbe Richtung dreht.
+
+Generator: Man dreht die Spule (mit Wasser, Wind oder Dampf). Dabei ändert sich ständig das Magnetfeld in der Spule, also entsteht Strom (Induktion). Nach Lenz bremst dieser Strom die Drehung. Darum muss man Kraft aufwenden, und daraus wird elektrische Energie.
+
+Gerät, das beides ist: das Elektroauto. Beim Fahren ist es ein Motor, beim Bremsen ein Generator, der die Batterie lädt.
+
+Wechselstrom: Weil sich die Spule im Generator im Kreis dreht, fließt der Strom mal in die eine, mal in die andere Richtung. Das sieht aus wie eine Welle. In der Steckdose:
+• 230 V
+• 50 Hz = die Richtung wechselt 50-mal pro Sekunde hin und her
+
+Merksatz: Motor macht aus Strom Bewegung, Generator macht aus Bewegung Strom.
+
+
+══════════════════════════
+9. ENERGIEVERSORGUNG
+══════════════════════════
+
+Energie kann man nicht herstellen oder vernichten, nur umwandeln. „Strom erzeugen“ heißt eigentlich: eine andere Energie in elektrische Energie umwandeln.
+
+Wie fast jedes Kraftwerk funktioniert: Etwas dreht eine Turbine, die Turbine dreht einen Generator, der Generator macht Strom.
+• Wasserkraft: Wasser dreht die Turbine.
+• Wind: Wind dreht das Windrad.
+• Kohle, Gas, Atom: Es wird Wasser erhitzt, der Dampf dreht die Turbine.
+• Ausnahme Solarzelle: Sie macht aus Licht direkt Strom, ohne Generator.
+
+Erneuerbar (regenerativ) heißt: Die Quelle geht nicht aus. Sonne, Wind, Wasser, Biomasse (Holz, Biogas), Erdwärme.
+
+Nicht erneuerbar: Kohle, Öl, Gas (machen CO₂ und sind irgendwann aufgebraucht), Uran (Atommüll).
+
+Österreich: etwa 60 % des Stroms aus Wasserkraft. Keine Atomkraftwerke.
+
+Wirkungsgrad = wie viel Prozent der Energie wirklich nützlich ankommt. Der Rest wird Wärme. Wasserkraftwerk etwa 90 %, Kohlekraftwerk nur etwa 40 %.
+
+Problem bei Sonne und Wind: Sie liefern nicht immer, wenn man Strom braucht. Deshalb braucht man Speicher, z. B. Pumpspeicherkraftwerke (Wasser hochpumpen, später wieder runterlassen) oder Batterien.
+
+Merksatz: Energie wird nur umgewandelt; fast jedes Kraftwerk dreht einen Generator.
