@@ -1,0 +1,123 @@
+=== PHYSIK 7C SPICKER ===
+
+1 STROM
+U=Spannung(V) drueckt
+I=Strom(A) fliesst
+R=Widerstand(Ohm) bremst
+U=R*I  I=U/R  R=U/I
+I=Q/t
+P=U*I=I^2*R=U^2/R (Watt)
+E=P*t (J), 1kWh=3.6e6 J
+Strom nicht verbraucht, nur Energie umgewandelt
+U=W/Q (Energie pro Ladung)
+Draht: R=rho*l/A
+Amperemeter in Reihe, Voltmeter parallel
+
+2 REIHE / PARALLEL
+Reihe: I gleich, U teilt sich
+ R=R1+R2+R3
+Parallel: U gleich, I teilt sich
+ 1/R=1/R1+1/R2+1/R3
+ -> AM ENDE 1/Ergebnis!
+ 2 Stueck: R=R1*R2/(R1+R2)
+ R ges < kleinster R
+Knoten: I rein = I raus (Ladungserhaltung)
+Masche: U Quelle=U1+U2+.. (Energieerhaltung)
+Haushalt: parallel, 230V 50Hz, FI ab 30mA
+
+3 E-FELD
+gleich: abstossen, ungleich: anziehen
+Feldlinien + nach -, kreuzen nie
+Coulomb: F=k*Q1*Q2/r^2, k=8.99e9
+2x Abstand -> 1/4 Kraft
+E=F/q (N/C = V/m)
+Punktladung: E=k*Q/r^2
+Platten: E=U/d (homogen)
+Herleitung: q*E*d=q*U
+Metall innen feldfrei (Faraday-Kaefig)
+
+4 KONDENSATOR
+C=Q/U  Q=C*U  U=Q/C (Farad)
+C=e0*er*A/d
+e0=8.85e-12, Luft er=1
+W=0.5*C*U^2
+A gross / d klein -> C gross
+Isolator: C neu=er*C, E neu=E/er
+Kreis: A=pi*r^2, r=Durchmesser/2 !
+cm:100=m  mm:1000=m
+p=e-12 n=e-9 u=e-6 m=e-3 k=e3
+
+5 MAGNETFELD
+Strom macht Magnetfeld (Ringe um Draht)
+Rechte Hand: Daumen=Strom(+ nach -), Finger=Feld
+Spule=Elektromagnet, Eisen verstaerkt
+Feldlinien aussen N->S, immer geschlossen
+LORENTZKRAFT: Magnet schubst Strom
+UVW rechte Hand:
+ Daumen=Strom, Zeige=Feld, Mittel=Kraft
+F=B*I*s (Draht)  F=q*v*B (Teilchen)
+parallel zum Feld: F=0
+Kreisbahn: r=m*v/(q*B)
+Draht: B=mu0*I/(2*pi*r)
+Spule: B=mu0*mur*N*I/l, mu0=4*pi*e-7
+B in Tesla: 1T=1N/(A*m)
+
+6 INDUKTION
+NUR AENDERUNG des Magnetfelds macht Spannung!
+Magnet ruht -> nichts. Schneller -> mehr
+Phi=B*A*cos(a)
+U=-N*dPhi/dt
+bewegter Draht: U=v*B*s
+LENZ: induz. Strom wirkt Ursache ENTGEGEN
+ (sonst Energie aus dem Nichts)
+Wirbelstroeme in Metall -> bremsen -> Waerme
+Platte mit Schlitzen -> kaum Bremse
+
+7 MOTOR / GENERATOR
+Motor: elektr. -> Bewegung (Lorentzkraft)
+ Kommutator polt jede halbe Drehung um
+Generator: Bewegung -> elektr. (Induktion)
+ Lenz bremst -> man muss Arbeit leisten
+Beides: E-Auto (Bremsen=Generator)
+U=U0*sin(w*t), U0=B*A*w
+w=2*pi/T=2*pi*f, T=1/f
+Ueff=U0/sqrt(2), Ieff=I0/sqrt(2)
+P=Ueff*Ieff=0.5*U0*I0
+Steckdose 230V eff, 325V Spitze, 50Hz
+Schleifringe=Wechselspannung
+Kommutator=pulsierende Gleichspannung
+
+8 ENERGIE
+Energie wird nur umgewandelt
+Kraftwerk: Turbine dreht Generator
+Solarzelle: Licht direkt zu Strom
+eta=E nutz/E zu
+ Wasser ~90%, Waerme ~40%, KWK bis 90%
+erneuerbar: Sonne Wind Wasser Biomasse Erdwaerme
+fossil: Kohle Oel Gas (CO2, endlich)
+Uran: kein CO2, aber Atommuell
+AT: ~60% Strom aus Wasserkraft, kein AKW
+Speicher: Pumpspeicher, Akku, Power-to-Gas
+Primaer(Natur)->Sekundaer(Strom)->Nutzenergie
+PV: Reihe->mehr U, parallel->mehr I
+ Wechselrichter macht Wechselstrom
+Solarkonstante 1.4 kW/m2
+
+9 PROBEFRAGEN
+Kond: r=0.012 d=0.0015 A=4.52e-4
+ C=2.67e-12 F, U=Q/C=4.5 V
+Parallel 10/5/20 Ohm an 12V:
+ 1/R=0.35 -> R=2.86 Ohm (Reihe 35)
+ I=12/R: 1.2 / 2.4 / 0.6 -> ges 4.2 A
+Scheibe a) Drehung -> Aenderung ->
+ Wirbelstroeme -> Lenz: gegen Drehung
+ -> bremst -> Waerme
+b) Feld ueberall gleich -> keine Aenderung
+ -> keine Induktion -> keine Bremse
+c) langsam -> langsame Aenderung ->
+ schwache Wirbelstr. -> Bremse kleiner,
+ Stillstand = 0
+Motor el->Bewegung, Generator Bewegung->el
+ beides: E-Auto
+
+TR-Tipp: 8.85e-12 = 8.85 EXP -12
