@@ -426,7 +426,13 @@ function drawLogo(x, y, a = 1, size = 1) {
   ctx.fillStyle = '#000'; rrect(0, 0, 66, 66, 16); ctx.fill();
   ctx.strokeStyle = '#2E3036'; ctx.lineWidth = 2; ctx.stroke();
   anvilGlyph(7, 7, 52, '#F4F4F2');
-  txt('ANVIL', 84, 47, { font: '400 40px ArchivoBlack', color: '#F4F4F2', ls: 3 });
+  const B = window.BRAND || { name: 'ANVIL' };
+  txt(B.name, 84, 47, { font: '400 40px ArchivoBlack', color: '#F4F4F2', ls: 3 });
+  if (B.sub) {
+    const nw = tw(B.name, '400 40px ArchivoBlack', 3);
+    ctx.fillStyle = C.blue; rrect(84 + nw + 16, 14, tw(B.sub, '700 22px Archivo', 1.5) + 24, 38, 10); ctx.fill();
+    txt(B.sub, 84 + nw + 28, 41, { font: '700 22px Archivo', color: '#0B0B0C', ls: 1.5 });
+  }
   ctx.restore();
 }
 
@@ -453,6 +459,7 @@ function compareCards(t, t0, a, left, right) {
 
 // ---------------------------------------------------------------- captions
 function drawCaption(t) {
+  if (window.NO_CAPTION) return;
   if (t > T('cta') - 0.05) return;
   let cur = null;
   for (let i = 0; i < TL.lines.length; i++) {

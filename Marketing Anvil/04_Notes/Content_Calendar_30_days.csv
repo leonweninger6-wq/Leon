@@ -1,0 +1,33 @@
+Date,Day,Account,Platforms,Content,File / Folder,Status,Notes
+2026-12-07,Mon,A,TikTok + IG Reel + YT Short,VIDEO A1 – Long arms vs short arms bench (James),01_Videos/Account_A_ANVIL_James/A1_LongArmsBench_James.mp4,ready,"Post 18:30. Pin comment: ""Short or long arms? 👇"""
+2026-12-07,Mon,B,TikTok + IG Reel + YT Short,VIDEO B1 – How much did you actually lift? (Jessica),01_Videos/Account_B_LiftLab_Jessica/B1_HowMuchDidYouLift_LiftLab_Jessica.mp4,ready,Post 19:30
+2026-12-08,Tue,A,TikTok photo + IG carousel,CAROUSEL A – Long arms bench math,03_Carousels/Carousel_A_LongArmsBench,ready,"Use TikTok_9x16 on TikTok, Instagram_4x5 on IG"
+2026-12-08,Tue,B,—,Engagement: reply to every comment (15 min),,—,Reply videos to good questions later
+2026-12-09,Wed,A,TikTok + IG Reel + YT Short,VIDEO A2 – Why your bench is stuck (James),01_Videos/Account_A_ANVIL_James/A2_WhyYourBenchIsStuck_James.mp4,ready,Post 18:30
+2026-12-09,Wed,B,TikTok photo + IG carousel,CAROUSEL B – How much did you lift,03_Carousels/Carousel_B_HowMuchDidYouLift,ready,
+2026-12-10,Thu,B,IG Reel + YT Short,"VIDEO B2 – Long arms bench (Jessica, LIFT LAB)",01_Videos/Account_B_LiftLab_Jessica/B2_LongArmsBench_LiftLab_Jessica.mp4,ready,Not on TikTok yet (A1 is the same topic)
+2026-12-10,Thu,A,TikTok photo + IG carousel,CAROUSEL C – Why your bench is stuck,03_Carousels/Carousel_C_WhyYourBenchIsStuck,ready,
+2026-12-11,Fri,A+B,IG Stories,"Poll: ""Short arms or long arms?"" / ""Guess your monthly tons""",,idea,"Stories keep followers warm, no new video needed"
+2026-12-12,Sat,B,TikTok,VIDEO B2 on TikTok (if A1 did OK),01_Videos/Account_B_LiftLab_Jessica/B2_LongArmsBench_LiftLab_Jessica.mp4,ready,Different voice/logo/edit than A1
+2026-12-13,Sun,A+B,—,"WEEKLY REVIEW: fill Post_Tracker.csv, find outliers, pick next 2 scripts",05_Tracking/Post_Tracker.csv,—,Tell Claude the numbers → next videos
+2026-12-14,Mon,A,TikTok + IG Reel + YT Short,"NEW: Script S1 ""Who is stronger?"" (James)",,needs voice (~950 credits),Huge comment bait
+2026-12-15,Tue,B,TikTok photo + IG carousel,Carousel from S1 numbers,,render after S1,
+2026-12-16,Wed,B,TikTok + IG Reel + YT Short,"NEW: Script S2 ""Leg day = 2 elephants"" (Jessica)",,needs voice,
+2026-12-17,Thu,A,TikTok photo + IG carousel,"Carousel: ""Plate math – what 100 kg looks like""",,render (free),
+2026-12-18,Fri,A or B,TikTok,REMIX of the best video so far (new hook text + cover),,render (free),Outlier rule
+2026-12-19,Sat,A+B,IG Stories,Behind the scenes: ANVIL app screen recording,,you record 15 s,
+2026-12-20,Sun,A+B,—,WEEKLY REVIEW,05_Tracking/Post_Tracker.csv,—,
+2026-12-21,Mon,A,TikTok + IG Reel + YT Short,"NEW: Script S3 ""The 1-rep-a-week rule"" (James)",,needs voice,
+2026-12-22,Tue,B,TikTok photo + IG carousel,"Carousel: ""Your warm-up sets count too""",,render (free),
+2026-12-23,Wed,B,TikTok + IG Reel + YT Short,"NEW: Script S4 ""A marathon of bench reps"" (Jessica)",,needs voice,
+2026-12-24,Thu,A,TikTok photo + IG carousel,Carousel from S3,,render (free),
+2026-12-25,Fri,B,TikTok + IG Reel,"Holiday: ""Christmas dinner vs your leg day"" (Jessica)",,needs voice,Seasonal = timely
+2026-12-26,Sat,A+B,—,Light day: reply to comments,,—,
+2026-12-27,Sun,A+B,—,WEEKLY REVIEW,05_Tracking/Post_Tracker.csv,—,
+2026-12-28,Mon,A,TikTok + IG Reel + YT Short,"NEW: Script S5 ""The 2-for-2 rule"" (James)",,needs voice,
+2026-12-29,Tue,B,TikTok + IG Reel + YT Short,"NEW: Script S6 ""How much will you lift in 2027?"" (Jessica)",,needs voice,Credits reset ~Jan 1
+2026-12-30,Wed,A,TikTok photo + IG carousel,"Carousel: ""New year? Beat last time, not your friend""",,render (free),
+2026-12-31,Thu,A,TikTok + IG Reel + YT Short,New Year push: re-run best ANVIL video + new CTA,,render (free),Gym traffic peaks in January
+2027-01-01,Fri,B,TikTok photo + IG carousel,Carousel from S6,,render (free),
+2027-01-02,Sat,A+B,TikTok,REMIX of the month's top outlier,,render (free),
+2027-01-03,Sun,A+B,—,MONTHLY REVIEW: what won? James vs Jessica? which topics?,05_Tracking/Post_Tracker.csv,—,Decide month 2 + first ad test

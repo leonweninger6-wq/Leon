@@ -37,6 +37,7 @@ function serve() {
   fs.writeFileSync(path.join(__dirname, OUTDIR, 'cues.json'), JSON.stringify(info.cues, null, 1));
 
   if (mode === 'stills') {
+    if (process.env.NOCAP) await page.evaluate(() => { window.NO_CAPTION = true; });
     fs.mkdirSync(out, { recursive: true });
     for (const t of rest) {
       const data = await page.evaluate(tt => window.renderFrame(tt, 0.9), parseFloat(t));

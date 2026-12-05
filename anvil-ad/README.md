@@ -101,3 +101,13 @@ ffmpeg -i out/video.mp4 -i out/mix.wav -c:v copy -c:a aac -b:a 192k -af loudnorm
 
 Kokoro model files: `kokoro-v1.0.onnx` and `voices-v1.0.bin` from the kokoro-onnx GitHub releases
 (`pip install kokoro-onnx soundfile`). Fonts (OFL) are in `fonts/`.
+
+## Engine (since v4) and the other videos
+- `build/engine.js` holds the shared animation engine. Each video is a page plus a scene file:
+  `ad.html` (main long-arms ad), `volume.html` + `scene_volume.js`, `stuck.html` + `scene_stuck.js`,
+  plus `*_liftlab.html` variants that show the "LIFT LAB · by ANVIL" logo (set via `window.BRAND`).
+- Render a page: `PAGE=volume.html OUTDIR=out/volume node render.js video out/volume/video.mp4 30`,
+  then `OUTDIR=out/volume python3 mix.py`, then mux with ffmpeg as above.
+- Align an ElevenLabs voiceover: `python3 align_el.py <voice.mp3> <words.json> <out_dir> [scripts/<name>_lines.json]`.
+- Stills without captions (for carousels): `NOCAP=1 node render.js stills <dir> <t1> <t2> ...`.
+- Marketing deliverables (videos per account, carousels, notes, calendar) live in `../Marketing Anvil/`.
