@@ -1,9 +1,10 @@
 """Synthesize the SFX from out/cues.json and mix them under out/voice.wav -> out/mix.wav"""
-import json
+import json, os
 import numpy as np
 import soundfile as sf
 
 SR = 48000
+OUT = os.environ.get("OUTDIR", "out")
 rng = np.random.default_rng(7)
 
 
@@ -90,14 +91,14 @@ GEN = {"whoosh": lambda: whoosh(), "rise": lambda: whoosh(0.55, up=True), "pop":
        "ding": ding, "hit": hit, "clang": clang, "tap": tap}
 LEVEL = {"whoosh": 0.16, "rise": 0.14, "pop": 0.22, "tick": 0.22, "ding": 0.13, "hit": 0.3, "clang": 0.26, "tap": 0.25}
 
-voice, vsr = sf.read("out/voice.wav")
+voice, vsr = sf.read(f"{OUT}/voice.wav")
 # resample voice 24k -> 48k (linear interpolation is fine for 2x)
 x = np.arange(len(voice) * SR // vsr) * vsr / SR
 voice48 = np.interp(x, np.arange(len(voice)), voice)
 out = np.zeros(len(voice48) + SR)
 out[:len(voice48)] += voice48
 
-cues = json.load(open("out/cues.json"))
+cues = json.load(open(f"{OUT}/cues.json"))
 cache = {}
 for c in cues:
     s = GEN[c["type"]]()
@@ -110,5 +111,5 @@ for c in cues:
 
 out = out[: len(voice48) + int(0.2 * SR)]
 out = out / np.abs(out).max() * 0.95
-sf.write("out/mix.wav", np.stack([out, out], axis=1), SR)
+sf.write(f"{OUT}/mix.wav", np.stack([out, out], axis=1), SR)
 print("mixed", len(out) / SR, "s,", len(cues), "cues")

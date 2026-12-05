@@ -1,6 +1,6 @@
 """Build out/voice.wav + out/timeline.json from an ElevenLabs voiceover and its Scribe word timings.
 
-Usage: python3 align_el.py <voice.mp3> <words.json> <out_dir>
+Usage: python3 align_el.py <voice.mp3> <words.json> <out_dir> [lines.json]
 The script lines (ids, caption text) come from LINES in tts.py, so the renderer's scene cues keep working.
 """
 import ast, json, re, subprocess, sys
@@ -10,9 +10,12 @@ import soundfile as sf
 MP3, WORDS, OUT = sys.argv[1:4]
 LEAD, TAIL, SR = 0.35, 2.4, 44100
 
-src = open(__file__.replace('align_el.py', 'tts.py')).read()
-start = src.index('LINES = [') + len('LINES = ')
-LINES = ast.literal_eval(src[start:src.index(']\n', start) + 1])
+if len(sys.argv) > 4:  # a JSON list of [id, spoken, shown, pause]
+    LINES = json.load(open(sys.argv[4]))
+else:
+    src = open(__file__.replace('align_el.py', 'tts.py')).read()
+    start = src.index('LINES = [') + len('LINES = ')
+    LINES = ast.literal_eval(src[start:src.index(']\n', start) + 1])
 
 raw = json.load(open(WORDS))
 words = raw['words'] if isinstance(raw, dict) else raw

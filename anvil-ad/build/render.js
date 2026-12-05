@@ -25,14 +25,16 @@ function serve() {
 (async () => {
   const [mode, out, ...rest] = process.argv.slice(2);
   const srv = await serve();
-  const url = `http://127.0.0.1:${srv.address().port}/build/ad.html`;
+  const PAGE = process.env.PAGE || 'ad.html';
+  const OUTDIR = process.env.OUTDIR || 'out';
+  const url = `http://127.0.0.1:${srv.address().port}/build/${PAGE}`;
   const browser = await chromium.launch();
   const page = await browser.newPage({ viewport: { width: 600, height: 1000 } });
   page.on('console', m => console.log('[page]', m.text()));
   page.on('pageerror', e => console.error('[page error]', e.message));
   await page.goto(url);
   const info = await page.evaluate(() => window.ready);
-  fs.writeFileSync(path.join(__dirname, 'out', 'cues.json'), JSON.stringify(info.cues, null, 1));
+  fs.writeFileSync(path.join(__dirname, OUTDIR, 'cues.json'), JSON.stringify(info.cues, null, 1));
 
   if (mode === 'stills') {
     fs.mkdirSync(out, { recursive: true });

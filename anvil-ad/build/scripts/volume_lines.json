@@ -1,0 +1,68 @@
+[
+ [
+  "v_hook",
+  "Guess how much weight you actually move in one workout.",
+  null,
+  0
+ ],
+ [
+  "v_set",
+  "Three sets of eight at sixty kilos?",
+  null,
+  0
+ ],
+ [
+  "v_set2",
+  "That's one thousand four hundred and forty kilos.",
+  null,
+  0
+ ],
+ [
+  "v_day",
+  "A whole push day?",
+  null,
+  0
+ ],
+ [
+  "v_day2",
+  "Around eight thousand kilos.",
+  null,
+  0
+ ],
+ [
+  "v_cars",
+  "That's five cars!",
+  null,
+  0
+ ],
+ [
+  "v_month",
+  "Train three times a week, and in one month you've lifted about a hundred tons.",
+  null,
+  0
+ ],
+ [
+  "v_whale",
+  "That's a blue whale.",
+  null,
+  0
+ ],
+ [
+  "v_never",
+  "Most people never see that number.",
+  null,
+  0
+ ],
+ [
+  "v_anvil",
+  "Anvil counts every rep for you, so you can watch it grow.",
+  "ANVIL counts every rep for you, so you can watch it grow.",
+  0
+ ],
+ [
+  "cta",
+  "Comment Lift and we'll send you the app for free.",
+  "Comment LIFT and we'll send you the app for free.",
+  0
+ ]
+]

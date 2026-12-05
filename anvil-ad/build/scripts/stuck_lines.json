@@ -1,0 +1,74 @@
+[
+ [
+  "s_two",
+  "Two lifters.",
+  null,
+  0
+ ],
+ [
+  "s_same",
+  "Same program, same gym, same eighty kilo bench.",
+  null,
+  0
+ ],
+ [
+  "s_weeks",
+  "Twelve weeks later, one benches ninety.",
+  null,
+  0
+ ],
+ [
+  "s_stuck",
+  "The other is still stuck at eighty.",
+  null,
+  0
+ ],
+ [
+  "s_diff",
+  "The difference?",
+  null,
+  0
+ ],
+ [
+  "s_knows",
+  "One knows exactly what they lifted last time.",
+  null,
+  0
+ ],
+ [
+  "s_guess",
+  "The other guesses.",
+  null,
+  0
+ ],
+ [
+  "s_repeat",
+  "When you guess, you end up repeating the same weights.",
+  null,
+  0
+ ],
+ [
+  "s_climb",
+  "When you know your numbers, you add two and a half kilos, or one more rep, and you keep climbing.",
+  null,
+  0
+ ],
+ [
+  "s_built",
+  "That's why we built Anvil.",
+  "That's why we built ANVIL.",
+  0
+ ],
+ [
+  "s_remember",
+  "It remembers every set and tells you exactly what to beat next.",
+  null,
+  0
+ ],
+ [
+  "cta",
+  "Comment Lift and we'll send you the app for free.",
+  "Comment LIFT and we'll send you the app for free.",
+  0
+ ]
+]
