@@ -1,0 +1,8 @@
+{
+  "name": "anvil-ad-renderer",
+  "private": true,
+  "description": "Renders the ANVIL marketing videos (canvas engine -> Playwright frames -> ffmpeg).",
+  "dependencies": {
+    "playwright": "1.49.1"
+  }
+}

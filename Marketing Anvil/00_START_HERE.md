@@ -1,5 +1,16 @@
 # Marketing Anvil: START HERE ☀️
 
+## 🆕 Update 7 Dec: research + full plan + move to your computer
+1. **Read `04_Notes/08_Master_Video_Plan.md`**: what's going viral on TikTok/Instagram right now in our niche,
+   our 8 video formats, **every video idea with priority**, and the production order for the next 30 days.
+   Biggest finding: animated **"A or B?" study videos** (15–20 s, often no voice) get millions of views,
+   even for workout apps. We'll make those on LIFT LAB, and they cost zero voice credits.
+2. **Read `04_Notes/09_Move_To_Your_Computer.md`**: 3 steps to continue this chat in Claude Code on your
+   Desktop (folder `AnvilStudio`).
+3. New folder `06_Inbox/`: drop ANVIL app screen recordings there (for the "App reveal" videos).
+
+---
+
 Good morning! Here's everything I did overnight and what to do next.
 
 ## 1. Watch first (5 min)

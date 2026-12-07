@@ -64,7 +64,7 @@ Christmas! And don't worry: one meal doesn't undo a year of training. What matte
 showing up, and Anvil keeps count. Comment Lift for the app.
 *(Keep it light; no diet advice, since health claims get moderated.)*
 
-## S8 – "Send this to your tall friend who hates squats" (A, James)
+## S8 – ~~"Send this to your tall friend who hates squats"~~ (DROPPED 7 Dec: too close to Repivo and other accounts. Replaced by P1 "Long arms? Good news: deadlift" in 08_Master_Video_Plan.md)
 Send this to your tall friend who hates squats. Same hundred kilos. But long thigh bones change
 everything. To keep the bar over the middle of the foot, long femurs push the hips back and the chest
 forward. More lean means more work for the hips and lower back, and the bar travels further. So if
