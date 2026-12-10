@@ -1,0 +1,202 @@
+[
+ {
+  "t": 0.35,
+  "type": "pop",
+  "gain": 0.8
+ },
+ {
+  "t": 3.8,
+  "type": "pop",
+  "gain": 1
+ },
+ {
+  "t": 7.91,
+  "type": "ding",
+  "gain": 1
+ },
+ {
+  "t": 9.18,
+  "type": "whoosh",
+  "gain": 0.7
+ },
+ {
+  "t": 9.33,
+  "type": "tick",
+  "gain": 0.7
+ },
+ {
+  "t": 9.822,
+  "type": "tick",
+  "gain": 0.7
+ },
+ {
+  "t": 10.314,
+  "type": "tick",
+  "gain": 0.7
+ },
+ {
+  "t": 10.806,
+  "type": "tick",
+  "gain": 0.7
+ },
+ {
+  "t": 11.298,
+  "type": "tick",
+  "gain": 0.7
+ },
+ {
+  "t": 11.79,
+  "type": "tick",
+  "gain": 0.7
+ },
+ {
+  "t": 11.79,
+  "type": "ding",
+  "gain": 0.9
+ },
+ {
+  "t": 12.99,
+  "type": "pop",
+  "gain": 0.65
+ },
+ {
+  "t": 13.11,
+  "type": "pop",
+  "gain": 0.65
+ },
+ {
+  "t": 13.23,
+  "type": "pop",
+  "gain": 0.65
+ },
+ {
+  "t": 13.35,
+  "type": "pop",
+  "gain": 0.65
+ },
+ {
+  "t": 13.47,
+  "type": "pop",
+  "gain": 0.65
+ },
+ {
+  "t": 14.36,
+  "type": "whoosh",
+  "gain": 0.8
+ },
+ {
+  "t": 15.085,
+  "type": "tick",
+  "gain": 0.45
+ },
+ {
+  "t": 15.36,
+  "type": "tick",
+  "gain": 0.45
+ },
+ {
+  "t": 15.635,
+  "type": "tick",
+  "gain": 0.45
+ },
+ {
+  "t": 15.91,
+  "type": "tick",
+  "gain": 0.45
+ },
+ {
+  "t": 16.185,
+  "type": "tick",
+  "gain": 0.45
+ },
+ {
+  "t": 16.46,
+  "type": "tick",
+  "gain": 0.45
+ },
+ {
+  "t": 16.735,
+  "type": "tick",
+  "gain": 0.45
+ },
+ {
+  "t": 17.01,
+  "type": "tick",
+  "gain": 0.45
+ },
+ {
+  "t": 17.285,
+  "type": "tick",
+  "gain": 0.45
+ },
+ {
+  "t": 17.56,
+  "type": "tick",
+  "gain": 0.45
+ },
+ {
+  "t": 17.835,
+  "type": "tick",
+  "gain": 0.45
+ },
+ {
+  "t": 18.11,
+  "type": "tick",
+  "gain": 0.45
+ },
+ {
+  "t": 18.11,
+  "type": "ding",
+  "gain": 1
+ },
+ {
+  "t": 18.89,
+  "type": "rise",
+  "gain": 0.9
+ },
+ {
+  "t": 19.71,
+  "type": "hit",
+  "gain": 0.8
+ },
+ {
+  "t": 20.6,
+  "type": "pop",
+  "gain": 0.8
+ },
+ {
+  "t": 22.44,
+  "type": "rise",
+  "gain": 0.9
+ },
+ {
+  "t": 22.79,
+  "type": "clang",
+  "gain": 0.8
+ },
+ {
+  "t": 25.37,
+  "type": "ding",
+  "gain": 0.8
+ },
+ {
+  "t": 26.12,
+  "type": "hit",
+  "gain": 1
+ },
+ {
+  "t": 26.29,
+  "type": "clang",
+  "gain": 1
+ },
+ {
+  "t": 27.63,
+  "type": "pop",
+  "gain": 1
+ },
+ {
+  "t": 28.07,
+  "type": "pop",
+  "gain": 0.7
+ }
+]

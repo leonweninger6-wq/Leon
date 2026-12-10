@@ -1,0 +1,357 @@
+[
+ {
+  "t": 0.15,
+  "type": "pop",
+  "gain": 0.7
+ },
+ {
+  "t": 0.25,
+  "type": "pop",
+  "gain": 0.7
+ },
+ {
+  "t": 0.4,
+  "type": "pop",
+  "gain": 0.8
+ },
+ {
+  "t": 3.79,
+  "type": "pop",
+  "gain": 1
+ },
+ {
+  "t": 5.91,
+  "type": "whoosh",
+  "gain": 0.8
+ },
+ {
+  "t": 6.08,
+  "type": "pop",
+  "gain": 1
+ },
+ {
+  "t": 7.75,
+  "type": "whoosh",
+  "gain": 0.8
+ },
+ {
+  "t": 7.92,
+  "type": "pop",
+  "gain": 1
+ },
+ {
+  "t": 8.95,
+  "type": "whoosh",
+  "gain": 0.8
+ },
+ {
+  "t": 9.12,
+  "type": "pop",
+  "gain": 1
+ },
+ {
+  "t": 15.03,
+  "type": "hit",
+  "gain": 1
+ },
+ {
+  "t": 16.36,
+  "type": "whoosh",
+  "gain": 0.8
+ },
+ {
+  "t": 16.61,
+  "type": "pop",
+  "gain": 0.7
+ },
+ {
+  "t": 17.11,
+  "type": "rise",
+  "gain": 0.6
+ },
+ {
+  "t": 21.87,
+  "type": "ding",
+  "gain": 1
+ },
+ {
+  "t": 23.16,
+  "type": "whoosh",
+  "gain": 0.8
+ },
+ {
+  "t": 23.41,
+  "type": "pop",
+  "gain": 0.7
+ },
+ {
+  "t": 23.61,
+  "type": "rise",
+  "gain": 0.6
+ },
+ {
+  "t": 26.83,
+  "type": "ding",
+  "gain": 1
+ },
+ {
+  "t": 28.35,
+  "type": "ding",
+  "gain": 0.9
+ },
+ {
+  "t": 31.64,
+  "type": "whoosh",
+  "gain": 0.8
+ },
+ {
+  "t": 31.99,
+  "type": "pop",
+  "gain": 0.7
+ },
+ {
+  "t": 32.824,
+  "type": "tick",
+  "gain": 0.8
+ },
+ {
+  "t": 33.508,
+  "type": "tick",
+  "gain": 0.8
+ },
+ {
+  "t": 34.192,
+  "type": "tick",
+  "gain": 0.8
+ },
+ {
+  "t": 34.876,
+  "type": "tick",
+  "gain": 0.8
+ },
+ {
+  "t": 35.56,
+  "type": "tick",
+  "gain": 0.8
+ },
+ {
+  "t": 36.244,
+  "type": "tick",
+  "gain": 0.8
+ },
+ {
+  "t": 36.928,
+  "type": "tick",
+  "gain": 0.8
+ },
+ {
+  "t": 37.612,
+  "type": "tick",
+  "gain": 0.8
+ },
+ {
+  "t": 38.296,
+  "type": "tick",
+  "gain": 0.8
+ },
+ {
+  "t": 38.98,
+  "type": "tick",
+  "gain": 0.8
+ },
+ {
+  "t": 39.36,
+  "type": "ding",
+  "gain": 1
+ },
+ {
+  "t": 42.54,
+  "type": "whoosh",
+  "gain": 0.7
+ },
+ {
+  "t": 43.47,
+  "type": "pop",
+  "gain": 0.8
+ },
+ {
+  "t": 43.732,
+  "type": "tick",
+  "gain": 0.45
+ },
+ {
+  "t": 43.993,
+  "type": "tick",
+  "gain": 0.45
+ },
+ {
+  "t": 44.255,
+  "type": "tick",
+  "gain": 0.45
+ },
+ {
+  "t": 44.35,
+  "type": "pop",
+  "gain": 0.8
+ },
+ {
+  "t": 44.517,
+  "type": "tick",
+  "gain": 0.45
+ },
+ {
+  "t": 44.778,
+  "type": "tick",
+  "gain": 0.45
+ },
+ {
+  "t": 45.04,
+  "type": "tick",
+  "gain": 0.45
+ },
+ {
+  "t": 45.302,
+  "type": "tick",
+  "gain": 0.45
+ },
+ {
+  "t": 45.31,
+  "type": "pop",
+  "gain": 0.8
+ },
+ {
+  "t": 45.563,
+  "type": "tick",
+  "gain": 0.45
+ },
+ {
+  "t": 45.825,
+  "type": "tick",
+  "gain": 0.45
+ },
+ {
+  "t": 46.087,
+  "type": "tick",
+  "gain": 0.45
+ },
+ {
+  "t": 46.348,
+  "type": "tick",
+  "gain": 0.45
+ },
+ {
+  "t": 46.54,
+  "type": "rise",
+  "gain": 1
+ },
+ {
+  "t": 46.61,
+  "type": "tick",
+  "gain": 0.45
+ },
+ {
+  "t": 46.66,
+  "type": "pop",
+  "gain": 0.9
+ },
+ {
+  "t": 48.69,
+  "type": "ding",
+  "gain": 1
+ },
+ {
+  "t": 49.07,
+  "type": "hit",
+  "gain": 0.8
+ },
+ {
+  "t": 50.68,
+  "type": "whoosh",
+  "gain": 0.7
+ },
+ {
+  "t": 50.88,
+  "type": "pop",
+  "gain": 0.7
+ },
+ {
+  "t": 50.96,
+  "type": "pop",
+  "gain": 0.7
+ },
+ {
+  "t": 57.99,
+  "type": "pop",
+  "gain": 1
+ },
+ {
+  "t": 60.88,
+  "type": "pop",
+  "gain": 0.8
+ },
+ {
+  "t": 63.69,
+  "type": "rise",
+  "gain": 0.9
+ },
+ {
+  "t": 64.75,
+  "type": "clang",
+  "gain": 0.8
+ },
+ {
+  "t": 65.73,
+  "type": "pop",
+  "gain": 0.8
+ },
+ {
+  "t": 66.58,
+  "type": "tap",
+  "gain": 1
+ },
+ {
+  "t": 67.4,
+  "type": "tick",
+  "gain": 0.9
+ },
+ {
+  "t": 67.72,
+  "type": "tick",
+  "gain": 0.9
+ },
+ {
+  "t": 68.04,
+  "type": "tick",
+  "gain": 0.9
+ },
+ {
+  "t": 68.16,
+  "type": "ding",
+  "gain": 0.9
+ },
+ {
+  "t": 70.51,
+  "type": "pop",
+  "gain": 1
+ },
+ {
+  "t": 73.92,
+  "type": "hit",
+  "gain": 1
+ },
+ {
+  "t": 74.09,
+  "type": "clang",
+  "gain": 1
+ },
+ {
+  "t": 75.23,
+  "type": "pop",
+  "gain": 1
+ },
+ {
+  "t": 75.67,
+  "type": "pop",
+  "gain": 0.7
+ }
+]
