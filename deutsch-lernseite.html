@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deutsch mündlich Lernseite</title>
+<meta name="claude:search" content="Lernseite für eine mündliche Deutschprüfung in der 7. Klasse AHS. Fasst Aufklärung, Sturm und Drang, Goethes Werther, Meinungsrede, rhetorische Mittel, Zusammenfassung, Konjunktiv und indirekte Rede zusammen. Enthält aufklappbare Abfragekarten und einen Lernplan. Heller, übersichtlicher Aufbau mit farbigen Themenstreifen.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700&family=Source+Serif+4:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* Plan: eine lange, scanbare Lernseite. Ankerleiste oben, pro Thema ein farbiger Streifen.
+   Blau = Aufklärung, Rot = Sturm und Drang, Grün = Textsorten/Rhetorik, Violett = Grammatik. */
+:root {
+  --bg: #f3f5f9;
+  --surface: #ffffff;
+  --ink: #18212f;
+  --muted: #566274;
+  --line: #d9dfe9;
+  --accent: #2a4bd7;
+  --mark: #fff0b3;
+  --c-aufk: #2a5bd7;
+  --c-sud: #c8422f;
+  --c-text: #1f8a5b;
+  --c-gram: #7a48c9;
+  --font-display: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --font-body: "Source Sans 3", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #11151d; --surface: #1a202b; --ink: #e8ecf3; --muted: #9aa6b8; --line: #2b3342;
+    --accent: #8fa6ff; --mark: #4a4015;
+    --c-aufk: #7ea2ff; --c-sud: #ff8a76; --c-text: #5fd0a0; --c-gram: #b894f5;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #11151d; --surface: #1a202b; --ink: #e8ecf3; --muted: #9aa6b8; --line: #2b3342;
+  --accent: #8fa6ff; --mark: #4a4015;
+  --c-aufk: #7ea2ff; --c-sud: #ff8a76; --c-text: #5fd0a0; --c-gram: #b894f5;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 64px; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.55 var(--font-body); -webkit-text-size-adjust: 100%; }
+.wrap { max-width: 760px; margin: 0 auto; padding: 0 16px 80px; }
+header { padding: 28px 0 8px; }
+h1 { font: 700 clamp(1.7rem, 6vw, 2.3rem)/1.15 var(--font-display); margin: 0 0 8px; text-wrap: balance; }
+.sub { color: var(--muted); margin: 0; }
+nav { position: sticky; top: 0; z-index: 5; background: var(--bg); padding: 10px 0; border-bottom: 1px solid var(--line); margin: 12px 0 0; }
+nav ul { list-style: none; margin: 0; padding: 0; display: flex; gap: 8px; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+nav a { display: block; white-space: nowrap; padding: 6px 12px; border-radius: 999px; background: var(--surface); border: 1px solid var(--line); color: var(--ink); text-decoration: none; font-size: .92rem; font-weight: 500; }
+nav a:focus-visible, summary:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+section { margin-top: 36px; }
+section > h2 { font: 700 1.55rem/1.2 var(--font-display); margin: 0 0 4px; padding-left: 12px; border-left: 6px solid var(--topic, var(--accent)); text-wrap: balance; }
+section > .lead { color: var(--muted); margin: 4px 0 14px 18px; }
+[data-topic="aufk"] { --topic: var(--c-aufk); }
+[data-topic="sud"] { --topic: var(--c-sud); }
+[data-topic="text"] { --topic: var(--c-text); }
+[data-topic="gram"] { --topic: var(--c-gram); }
+h3 { font: 600 1.1rem/1.3 var(--font-body); margin: 0 0 6px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; margin-top: 12px; }
+.card > :last-child { margin-bottom: 0; }
+.card.topic { border-top: 3px solid var(--topic, var(--accent)); }
+p { margin: 0 0 10px; }
+ul, ol { margin: 0 0 10px; padding-left: 22px; }
+li { margin: 3px 0; }
+mark { background: var(--mark); color: inherit; padding: 0 3px; border-radius: 3px; }
+.tag { display: inline-block; font-size: .72rem; font-weight: 600; letter-spacing: .03em; text-transform: uppercase; padding: 1px 7px; border-radius: 4px; border: 1px solid var(--line); color: var(--muted); vertical-align: middle; margin-left: 4px; }
+.note { border-left: 4px solid var(--accent); background: var(--surface); padding: 10px 14px; border-radius: 0 8px 8px 0; margin-top: 12px; }
+.grid { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+.tablewrap { overflow-x: auto; margin-top: 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+table { border-collapse: collapse; width: 100%; font-size: .95rem; }
+th, td { text-align: left; vertical-align: top; padding: 8px 12px; border-bottom: 1px solid var(--line); }
+th { background: var(--bg); font-weight: 600; white-space: nowrap; }
+tr:last-child td { border-bottom: 0; }
+td:first-child { font-weight: 600; white-space: nowrap; }
+td.wrapfirst:first-child, .wrapcol td:first-child { white-space: normal; }
+.ex { color: var(--muted); font-style: italic; }
+.plan { counter-reset: day; list-style: none; padding: 0; }
+.plan li { counter-increment: day; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px 12px 56px; position: relative; margin-top: 10px; }
+.plan li::before { content: counter(day); position: absolute; left: 14px; top: 12px; width: 30px; height: 30px; border-radius: 50%; background: var(--accent); color: #fff; font-weight: 700; display: grid; place-items: center; }
+:root[data-theme="dark"] .plan li::before { color: #11151d; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .plan li::before { color: #11151d; } }
+.toolbar { display: flex; gap: 8px; flex-wrap: wrap; margin: 8px 0 4px 0; }
+button { font: 600 .92rem var(--font-body); padding: 8px 14px; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); cursor: pointer; }
+button:hover { border-color: var(--accent); }
+details.q { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; margin-top: 8px; }
+details.q summary { cursor: pointer; padding: 12px 16px; font-weight: 600; list-style: none; display: flex; gap: 10px; }
+details.q summary::-webkit-details-marker { display: none; }
+details.q summary::before { content: "+"; color: var(--accent); font-weight: 700; flex: none; width: 1ch; }
+details.q[open] summary::before { content: "\2212"; }
+details.q .a { padding: 0 16px 14px 36px; }
+details.q .a > :last-child { margin-bottom: 0; }
+.qhead { margin: 22px 0 0; font-size: .85rem; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
+code, .k { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .92em; }
+.k { background: var(--bg); border: 1px solid var(--line); border-radius: 4px; padding: 0 5px; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <h1>Deutsch mündlich</h1>
+  <p class="sub">7c AHS, Prüfung am Dienstag. Alles stammt aus deiner Mappe. Was ich aus allgemeinem Wissen ergänzt habe, trägt die Markierung <span class="tag">Zusatz</span>.</p>
+</header>
+
+<nav aria-label="Themen">
+  <ul>
+    <li><a href="#start">Start</a></li>
+    <li><a href="#aufklaerung">Aufklärung</a></li>
+    <li><a href="#sud">Sturm und Drang</a></li>
+    <li><a href="#werther">Werther</a></li>
+    <li><a href="#rede">Meinungsrede</a></li>
+    <li><a href="#rhetorik">Rhetorik</a></li>
+    <li><a href="#zf">Zusammenfassung</a></li>
+    <li><a href="#konjunktiv">Konjunktiv</a></li>
+    <li><a href="#fehler">Fehler</a></li>
+    <li><a href="#abfrage">Abfrage</a></li>
+    <li><a href="#plan">Lernplan</a></li>
+  </ul>
+</nav>
+
+<section id="start">
+  <h2>Start</h2>
+  <p class="lead">Die Stoffliste von deinem Zettel und wie du mündlich antwortest.</p>
+  <div class="tablewrap wrapcol"><table>
+    <tr><th>Thema</th><th>Was du können musst</th></tr>
+    <tr><td>Aufklärung</td><td>Begriffe, Denker, Literatur, Gottsched und Lessing, bürgerliches Trauerspiel, <em>Emilia Galotti</em></td></tr>
+    <tr><td>Sturm und Drang</td><td>Genie, Prometheus, <em>Werther</em>, Aufnahme beim Publikum</td></tr>
+    <tr><td>Textsorten</td><td>Meinungsrede und Zusammenfassung</td></tr>
+    <tr><td>Rhetorische Mittel</td><td>Erkennen, benennen, Wirkung erklären</td></tr>
+    <tr><td>Indirekte Rede</td><td>Konjunktiv I und II bilden, Sätze umformen</td></tr>
+    <tr><td>Ausdruck und Fehler</td><td>R-, G- und B-Fehler vermeiden, genauer formulieren</td></tr>
+  </table></div>
+  <div class="note">
+    <p><strong>Auf dem Zettel steht bei Aufklärung und Sturm und Drang „HO, LG“.</strong> Ich lese das als Hausübungen und Literaturgeschichte (auf deinem Blatt steht „LG S. 93-98“). Frag im Zweifel kurz nach.</p>
+  </div>
+  <div class="card topic">
+    <h3>So antwortest du mündlich: Merksatz in drei Schritten</h3>
+    <ol>
+      <li><strong>Begriff nennen und erklären</strong> in einem Satz.</li>
+      <li><strong>Beispiel</strong> aus Text oder Epoche.</li>
+      <li><strong>Bezug herstellen</strong>: Wozu dient es? Was bewirkt es? Wie passt es zur Epoche?</li>
+    </ol>
+    <p class="ex">Beispiel: „Eine Antithese ist eine Gegenüberstellung von Gegensätzen, zum Beispiel ‚gut und böse‘. Sie verstärkt die Aussage und macht Unterschiede deutlich.“</p>
+  </div>
+</section>
+
+<!-- ===================== AUFKLÄRUNG ===================== -->
+<section id="aufklaerung" data-topic="aufk">
+  <h2>Aufklärung (1720 bis 1770)</h2>
+  <p class="lead">Leitidee: Der Mensch soll mit eigener Vernunft denken.</p>
+
+  <div class="grid">
+    <div class="card topic">
+      <h3>Licht und Vernunft</h3>
+      <p><mark>Aufklärung</mark> und „<mark>Licht</mark>“ stehen für <strong>Wissen und Vernunft</strong>. Das Licht vertreibt die Dunkelheit der Unwissenheit.</p>
+      <p><span class="tag">Zusatz</span> Kant: „Habe Mut, dich deines eigenen Verstandes zu bedienen.“</p>
+    </div>
+    <div class="card topic">
+      <h3>Rationalismus und Empirismus</h3>
+      <ul>
+        <li><strong>Rationalismus:</strong> Wissen entsteht vor allem durch <mark>Vernunft und logisches Denken</mark>.</li>
+        <li><strong>Empirismus:</strong> Wissen entsteht vor allem durch <mark>Erfahrung und Beobachtung</mark>.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card topic">
+    <h3>Bacons Trugbilder (Vorurteile)</h3>
+    <p>Der Mensch muss sie überwinden, um zu echter Erkenntnis zu kommen:</p>
+    <div class="tablewrap wrapcol"><table>
+      <tr><th>Trugbild</th><th>Bedeutung</th><th>Beispiel</th></tr>
+      <tr><td>Vermenschlichen</td><td>Wir beurteilen alles aus unserem eigenen Blickwinkel.</td><td>Man beurteilt etwas nur aus der eigenen Sicht.</td></tr>
+      <tr><td>Persönlichkeit</td><td>Erziehung, Gelerntes und Vorbilder grenzen uns ein.</td><td>Erziehung und Erfahrungen beeinflussen die Meinung.</td></tr>
+      <tr><td>Gemeinschaft</td><td>Die Gemeinschaft, in der wir leben, beeinflusst uns.</td><td>Das Umfeld beeinflusst unsere Ansichten.</td></tr>
+      <tr><td>Traditionen</td><td>Wir haften an altbekannten Traditionen.</td><td>Man glaubt etwas, weil man es schon immer so getan hat.</td></tr>
+    </table></div>
+    <p style="margin-top:10px"><strong>Wie befreit man sich?</strong> Durch kritisches Denken, Vernunft, eigene Erfahrungen und das Hinterfragen von Meinungen. <span class="tag">Zusatz</span> Lateinische Namen: Idola tribus, specus, fori, theatri.</p>
+  </div>
+
+  <div class="card topic">
+    <h3>Aufgeklärter Absolutismus</h3>
+    <p>Der König <mark>behält die absolute Macht</mark>, versucht aber, den Staat durch <mark>Vernunft und Reformen</mark> zu verbessern. <span class="tag">Zusatz</span> Beispiele: Friedrich II. von Preußen, Joseph II.</p>
+  </div>
+
+  <div class="card topic">
+    <h3>Religiöse Vorstellungen</h3>
+    <div class="tablewrap wrapcol"><table>
+      <tr><td>Deismus</td><td>Gott hat das Universum geschaffen, greift danach aber nicht mehr ein. Der Mensch muss die Ordnung aufrechterhalten. <strong>Von den Aufklärern am häufigsten vertreten.</strong></td></tr>
+      <tr><td>Pantheismus</td><td>Gott ist eins mit dem Kosmos und der Natur und auch im Inneren des Menschen zu finden.</td></tr>
+      <tr><td>Pietismus</td><td>Bibel-, Laien- und Heiligungsbewegung. Betont die persönliche Seite des Glaubens. Prediger ohne akademische Bildung werden geschätzt.</td></tr>
+    </table></div>
+  </div>
+
+  <div class="card topic">
+    <h3>Lesen und Literatur</h3>
+    <div class="tablewrap wrapcol"><table>
+      <tr><td>Intensives Lesen</td><td>Wenige Texte werden <strong>genau</strong> gelesen (zum Beispiel die Bibel).</td></tr>
+      <tr><td>Extensives Lesen</td><td><strong>Viele</strong> Texte werden gelesen, man ist gut informiert. Möglich durch mehr Bücher, Zeitschriften, Zeitungen und Lesegesellschaften.</td></tr>
+    </table></div>
+    <p style="margin-top:10px"><strong>Aufgabe der Literatur:</strong> aufklären, Wissen vermitteln, selbstständiges Denken fördern.</p>
+    <ul>
+      <li><strong>Zeitschriften:</strong> verbreiten Wissen und aktuelle Ideen.</li>
+      <li><strong>Epische Kurzformen (Fabeln):</strong> vermitteln moralische Lehren.</li>
+      <li><strong>Romane:</strong> zeigen gesellschaftliche Probleme und fördern das Denken.</li>
+      <li><strong>Dramen:</strong> sollen belehren, anregen und zum Nachdenken bringen. Wichtig: Bürgerliches Trauerspiel.</li>
+    </ul>
+  </div>
+
+  <div class="card topic">
+    <h3>Gottsched gegen Lessing</h3>
+    <div class="grid">
+      <div><strong>Gottsched</strong><br>Regeln und Ordnung. <span class="ex">„Versuch einer critischen Dichtkunst“</span></div>
+      <div><strong>Lessing</strong><br>Freiheit und Natürlichkeit.</div>
+    </div>
+  </div>
+
+  <div class="card topic">
+    <h3>Bürgerliches Trauerspiel</h3>
+    <ul>
+      <li>Form der Tragödie aus der Aufklärung (18. Jahrhundert). Erstmals steht die <strong>bürgerliche Schicht</strong> im Mittelpunkt.</li>
+      <li><strong>Bruch mit der Tradition:</strong> Die klassische Tragödie hatte Adel als Helden, Themen waren höfische und politische Konflikte.</li>
+      <li>Protagonist: einfacher Bürger in einem tragischen Konflikt, endet in der <strong>Katastrophe</strong>.</li>
+      <li>Realistische Darstellung des Lebens, Sprache in <strong>Prosa</strong>, bürgerlicher Schauplatz (zum Beispiel am Hof oder in der Bürgergesellschaft).</li>
+      <li>Themen: Standesunterschiede, später auch Konflikte innerhalb des Bürgertums.</li>
+    </ul>
+    <p><strong>Beispiele:</strong> <em>Miss Sara Sampson</em> (Lessing, 1755, erstes deutsches bürgerliches Trauerspiel), <em>Emilia Galotti</em> (Lessing, 1772), <em>Kabale und Liebe</em> (Schiller, 1784), <em>Maria Magdalena</em> (Hebbel, 1844).</p>
+    <p><strong>Spannungsbogen in 5 Akten:</strong> 1 Exposition, 2 erregendes Moment, 3 Peripetie (Wendepunkt), 4 retardierendes Moment (letzte Spannung), 5 Katastrophe.</p>
+  </div>
+
+  <div class="card topic">
+    <h3><em>Emilia Galotti</em> (Lessing, 1772)</h3>
+    <div class="tablewrap wrapcol"><table>
+      <tr><td>1. Akt</td><td><strong>Exposition:</strong> Der Prinz von Guastalla (Hettore Gonzaga) ist besessen von der bürgerlichen Emilia Galotti. Er erfährt, dass sie noch am selben Tag den Grafen Appiani heiraten soll. Kammerherr Marinelli soll die Hochzeit verhindern.</td></tr>
+      <tr><td>2. Akt</td><td><strong>Steigende Handlung:</strong> Der Prinz begegnet Emilia in der Kirche und bedrängt sie. Marinelli will eine diplomatische Reise für Appiani erfinden, doch Appiani lehnt ab.</td></tr>
+      <tr><td>3. Akt</td><td><strong>Höhepunkt, Peripetie:</strong> Auf dem Weg zur Hochzeit wird die Kutsche überfallen (von Marinelli inszeniert). Appiani wird erschossen, Emilia scheinbar „gerettet“ und auf das Lustschloss des Prinzen gebracht.</td></tr>
+      <tr><td>4. Akt</td><td><strong>Fallende Handlung:</strong> Emilias Mutter Claudia durchschaut die Intrige. Gräfin Orsina, die verlassene Geliebte des Prinzen, klärt Emilias Vater Odoardo über Mord und Absicht auf und gibt ihm einen Dolch.</td></tr>
+      <tr><td>5. Akt</td><td><strong>Katastrophe:</strong> Emilia fürchtet, der Verführung nicht widerstehen zu können, und bittet den Vater, sie zu töten. Odoardo ersticht sie, um ihre Ehre zu retten.</td></tr>
+    </table></div>
+    <h3 style="margin-top:14px">Antworten aus deiner Mappe</h3>
+    <ul>
+      <li><strong>Ständeklausel:</strong> Nur Adelige durften Hauptfiguren einer Tragödie sein. Lessing durchbricht das.</li>
+      <li><strong>Warum Prosa:</strong> Er wollte eine natürliche Sprache, die das Publikum versteht.</li>
+      <li><strong>Gegensatz:</strong> Hof von Guastalla = Macht und Egoismus. Familie Galotti = Moral und Tugend.</li>
+      <li><strong>Emilias Tod:</strong> moralischer Sieg (Tugend bleibt unversehrt), aber auch tragische Niederlage. Zitat: „Eine Rose gebrochen, ehe der Sturm sie entblättert.“</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ===================== STURM UND DRANG ===================== -->
+<section id="sud" data-topic="sud">
+  <h2>Sturm und Drang</h2>
+  <p class="lead">Gefühl, Freiheit und Genie statt Regeln und Vernunft.</p>
+
+  <div class="card topic">
+    <h3>Die wichtigsten Ideen</h3>
+    <ul>
+      <li>Streben nach <mark>Selbstbestimmung und Freiheit</mark>.</li>
+      <li>Das <mark>Genie</mark> ist eigenwillig, schöpferisch und ein <strong>Original</strong>. Es lässt sich nicht in ein Regelwerk zwingen.</li>
+      <li>Der Dichter ist ein <strong>Schöpfer</strong>, der <strong>ohne Vorbild</strong> nach eigenen Regeln arbeitet.</li>
+      <li>Künstler orientieren sich an <strong>Natürlichkeit</strong>, Größe und Originalität.</li>
+      <li>Figuren sind <strong>gefühlvoll</strong>. Regelpoetik wird missachtet. Sprache ist <strong>expressiv</strong>.</li>
+      <li>Vorbild: <strong>William Shakespeare</strong> als Original-Genie.</li>
+    </ul>
+    <p><span class="tag">Zusatz</span> Zeit: etwa 1767 bis 1785. Bekannte Namen: Goethe, Schiller (<em>Die Räuber</em>), Lenz, Herder, Klinger.</p>
+  </div>
+
+  <div class="card topic">
+    <h3>Aufklärung gegen Sturm und Drang</h3>
+    <div class="tablewrap"><table>
+      <tr><th></th><th>Aufklärung</th><th>Sturm und Drang</th></tr>
+      <tr><td>Leitwert</td><td>Vernunft</td><td>Gefühl</td></tr>
+      <tr><td>Dichtung</td><td>Regeln, Belehrung</td><td>Freiheit, Originalität</td></tr>
+      <tr><td>Held</td><td>Tugendhafter Bürger</td><td>Genie, Rebell</td></tr>
+      <tr><td>Natur</td><td>Wird erforscht</td><td>Wird erlebt, spiegelt Gefühle</td></tr>
+      <tr><td>Sprache</td><td>klar, maßvoll</td><td>expressiv, heftig</td></tr>
+    </table></div>
+  </div>
+
+  <div class="card topic">
+    <h3>Prometheus (Goethe, 1772 bis 1774)</h3>
+    <p>Prometheus ist die <strong>literarische Verkörperung</strong> des Sturm und Drang. Er lehnt sich gegen Autoritäten auf, ist weder von Freiheit noch von Göttern abhängig, kreativ, selbstbewusst und gefühlvoll. Er erschafft Menschen nach seinem Bild und braucht die Götter nicht. Damit ist er das <strong>schöpferische Genie</strong>.</p>
+    <div class="grid">
+      <div><strong>Prometheus</strong><br>trotzig, frei, gefühlvoll, aktiv, rebellisch, kreativ, unabhängig, übermütig</div>
+      <div><strong>Zeus</strong><br>spöttisch, abhängig, herzlos, untätig, desinteressiert, hilflos</div>
+    </div>
+    <p style="margin-top:10px"><strong>Konflikt:</strong> Prometheus stellt sich Zeus selbstbewusst und trotzig entgegen. Er hat Menschen erschaffen und ihnen das Feuer gebracht. Als Strafe wird er an einen Felsen gekettet. Zeus lässt sich nicht von Prometheus beeinflussen, fühlt sich aber von ihm herausgefordert und reagiert mit Macht und Strenge. Prometheus glaubt, dass Zeus irgendwann seine Macht verliert und auf die Menschen angewiesen sein wird.</p>
+    <p><span class="tag">Zusatz</span> Gedicht: freie Rhythmen ohne Reim, Ich-Sprecher, Anrede an Zeus (Apostrophe: „Bedecke deinen Himmel, Zeus“), viele rhetorische Fragen („Wer half mir …?“).</p>
+  </div>
+</section>
+
+<!-- ===================== WERTHER ===================== -->
+<section id="werther" data-topic="sud">
+  <h2>Goethe: <em>Die Leiden des jungen Werthers</em> (1774)</h2>
+  <p class="lead">Briefroman. Werther schreibt an seinen Freund Wilhelm. Ein Herausgeber stellt die Briefe zusammen (Vorwort).</p>
+
+  <div class="card topic">
+    <h3>Beginn (4. Mai 1771 bis 24. Dezember 1772)</h3>
+    <ul>
+      <li>Werther zieht <strong>aufs Land</strong> (Wahlheim). Er flieht vor einer unschönen Beziehung (in die Brüche gegangen) und regelt Erbschaftsangelegenheiten seiner Mutter.</li>
+      <li><strong>Zeitvertreib:</strong> Er liest Homer, trinkt Kaffee im Freien und zeichnet. Dein Stichwort: <em>Freude</em>.</li>
+    </ul>
+  </div>
+
+  <div class="card topic">
+    <h3>Natur spiegelt Stimmung: 10. Mai und 12. Dezember</h3>
+    <div class="tablewrap wrapcol"><table>
+      <tr><th></th><th>10. Mai</th><th>12. Dezember</th></tr>
+      <tr><td>Landschaft</td><td>Frühlingsmorgen, liebes Tal, Sonne, hohes Gras, Bäche, Würmchen und Mückchen</td><td>Tauwetter, Fluss tritt über die Ufer, Wiesen überschwemmt, Sturm, Mondschein, Abgrund</td></tr>
+      <tr><td>Stimmung</td><td>Heiterkeit, Glück, Einssein mit der Natur und mit Gott (pantheistisch)</td><td>Angst, Begier, Verzweiflung, innere Zerrissenheit, Todessehnsucht</td></tr>
+      <tr><td>Sprache</td><td>Ausrufe, Superlative, lange Sätze, Bilder des Wachsens und Glücks</td><td>Ausrufe („Wehe! Wehe!“), Anapher, kurze Wechsel, Bilder von Zerstörung und Flut</td></tr>
+    </table></div>
+    <div class="note">
+      <p><strong>Wo ist die Katastrophe schon am 10. Mai angedeutet?</strong> Am Schluss: „aber ich gehe darüber zugrunde, ich erliege der Gewalt der Herrlichkeit dieser Erscheinungen.“ Schon im Glück ist Werther von seinen Gefühlen überwältigt, nichts hält ihn im Gleichgewicht.</p>
+    </div>
+  </div>
+
+  <div class="card topic">
+    <h3>Ball und Lotte (16. Juni)</h3>
+    <ul>
+      <li><strong>Lotte:</strong> mittlere Größe, schöne Gestalt, einfaches weißes Kleid mit blassroten Schleifen. Sie schneidet Brot für sechs Kinder und kümmert sich liebevoll um sie. Mütterlich, freundlich, natürlich.</li>
+      <li><strong>Heutiges Ideal?</strong> Zum Diskutieren: Fürsorglichkeit und Natürlichkeit gelten noch, das Bild der Hausfrau nur teilweise.</li>
+      <li><strong>Gewitter und Klopstock:</strong> Nach dem Tanz tritt Lotte ans Fenster, es donnert. Sie sagt nur „Klopstock!“. Werther versinkt in einem <em>Strom von Empfindungen</em>, küsst ihre Hand und weint. Das Gewitter spiegelt sein inneres Gewitter. Beide verbindet das gemeinsame Wissen über Literatur und Gefühl.</li>
+      <li>Der Name <strong>Albert</strong> fällt: Lotte ist vergeben. Werther fühlt sich trotzdem hingezogen.</li>
+    </ul>
+  </div>
+
+  <div class="card topic">
+    <h3>Werther gegen Albert: Selbstmord (12. August)</h3>
+    <div class="grid">
+      <div><strong>Albert</strong> (vernünftig, ruhig)<br>Selbstmord ist <strong>Feigheit</strong>, Schwäche und unmoralisch. Es ist leichter zu sterben, als ein qualvolles Leben standhaft zu ertragen. Er findet es nicht witzig, als Werther mit einer ungeladenen Pistole an der Stirn spielt.</div>
+      <div><strong>Werther</strong> (leidenschaftlich)<br>Keine Feigheit, sondern <strong>Stärke</strong>, da man das eigene Leben beenden kann. Die Frage ist nicht, ob jemand schwach oder stark ist, sondern ob er das Maß seines Leidens aushalten kann. Vergleich: Wer an einem bösartigen Fieber stirbt, heißt auch nicht feige.</div>
+    </div>
+    <p style="margin-top:10px"><strong>Warum der Streit?</strong> Albert sieht den Menschen als <em>animal rationale</em> (vernunftbegabtes Tier). Werther würde widersprechen: Der Mensch ist ebenso Gefühl und Leidenschaft.</p>
+  </div>
+
+  <div class="card topic">
+    <h3>Letzte Begegnung (21. Dezember) und Übergabe der Pistolen (23. Dezember)</h3>
+    <ul>
+      <li><strong>21. Dezember:</strong> Werther liest Lotte vor („Warum weckst du mich, Frühlingsluft?“). Beide weinen, fallen sich in die Arme und küssen sich. Lotte reißt sich los: „Das ist das letzte Mal! Werther! Sie sehen mich nicht wieder!“ Sie flieht ins Nebenzimmer. Werther ruft ihr nach: „Lotte! Auf ewig lebe wohl!“</li>
+      <li><strong>23. Dezember:</strong> Werthers Knabe bittet um die Pistolen für eine „Reise“. Albert sagt gelassen zu Lotte: „Gib ihm die Pistolen.“ Lotte zittert und zögert, putzt den Staub ab und gibt sie dem Knaben, ohne ein Wort zu sagen.</li>
+      <li>Werther schreibt später: „Sie sind durch deine Hände gegangen, du hast sie vom Staub gereinigt.“ Er bindet Lotte damit sehr persönlich in sein Vorhaben ein.</li>
+    </ul>
+    <h3 style="margin-top:14px">Fragen aus deiner Mappe</h3>
+    <ul>
+      <li><strong>Trägt Lotte Schuld?</strong> Ein Denkanstoß: Sie hat die Pistolen übergeben, ahnte aber das Vorhaben nur. Die Verantwortung liegt bei Werther, der sie bewusst benutzt.</li>
+      <li><strong>Warum spricht sie nicht mit Albert?</strong> Sie wäre ihm gegenüber peinlich, fürchtet seine Reaktion und weiß selbst nicht, was sie fühlt.</li>
+      <li><strong>Wie wirkt Werthers Brief?</strong> Dramatisch, emotional, mit Ausrufen und Vorwürfen. Er will, dass sie ihn nie vergisst.</li>
+    </ul>
+  </div>
+
+  <div class="card topic">
+    <h3>Werthers Charakter und „Leiden“</h3>
+    <ul>
+      <li><strong>Leiden:</strong> unerfüllte Liebe zu Lotte, innere Zerrissenheit, Gefühl, von der Gesellschaft nicht verstanden zu werden.</li>
+      <li><strong>Charakter:</strong> sensibel, leidenschaftlich, naturverbunden, kreativ (zeichnet, dichtet), impulsiv, extrem in seinen Stimmungen („himmelhoch jauchzend, zu Tode betrübt“), ichbezogen.</li>
+    </ul>
+    <p><span class="tag">Zusatz</span> Eigene Ergänzung. Prüfe, ob dein Lehrer andere Schwerpunkte setzte.</p>
+  </div>
+
+  <div class="card topic">
+    <h3>Rezeption: Wirkung auf die Leser</h3>
+    <ul>
+      <li><strong>Riesenerfolg:</strong> bis 1790 allein 30 deutschsprachige Drucke, Übersetzungen nach Frankreich (1775) und England (1781).</li>
+      <li><strong>Warum so erfolgreich?</strong> Die Leser erkannten sich in Werthers Gefühlen wieder (Briefroman wirkt echt), das Thema passte zum Zeitgeist, und der Selbstmord war ein Skandal.</li>
+      <li><strong>Drei Gruppen:</strong>
+        <ol>
+          <li><strong>Stürmer und Dränger</strong> (Lenz, Bürger, Moritz) feierten ihn <em>euphorisch</em> und identifizierten sich mit ihm.</li>
+          <li><strong>Aufklärer</strong> (Lessing, Mendelssohn, Lichtenberg) lobten die literarische Qualität, kritisierten aber Gefühl statt Vernunft, <em>Sinnlichkeit</em> und die Verteidigung des Selbstmords.</li>
+          <li><strong>Orthodoxer Klerus</strong> (Goeze) lehnte ihn ab: Selbstmord sei eine <em>Todsünde</em>, das Buch eine <em>Provokation</em>.</li>
+        </ol>
+      </li>
+      <li><strong>Werther-Fieber und Werther-Kult:</strong> Man kleidete sich wie Werther, es gab „Eau de Werther“ und Werther-Souvenirs, Szenen wurden in Kupfer gestochen und in Öl gemalt. Bis 1909 gab es allein in Deutschland 140 Werther-Titel.</li>
+      <li><strong>Wertheriaden:</strong> Nachahmungen und Parodien. Nicolai (<em>Freuden des jungen Werthers</em>, 1775): Werther schießt mit Hühnerblut und überlebt. Stockmann (<em>Die Leiden der jungen Wertherin</em>, 1775) schreibt aus Lottes Sicht.</li>
+      <li><strong>Verteidigung:</strong> Lenz schrieb „Briefe über die Moralität der Leiden des jungen Werthers“ (1775).</li>
+      <li><strong>20. Jahrhundert:</strong> Thomas Mann (<em>Lotte in Weimar</em>, 1939), Plenzdorf (<em>Die neuen Leiden des jungen W.</em>, 1972).</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ===================== MEINUNGSREDE ===================== -->
+<section id="rede" data-topic="text">
+  <h2>Meinungsrede</h2>
+  <p class="lead">Überzeugen. Subjektiv und einseitig darf sie sein.</p>
+
+  <div class="card topic">
+    <h3>Aufbau</h3>
+    <div class="tablewrap wrapcol"><table>
+      <tr><td>Einleitung</td><td><strong>Begrüßung</strong> („Sehr geehrtes Publikum“), <strong>Interesse wecken</strong> (Geschichte, rhetorische Frage, aktuelles Beispiel), <strong>Überleitung</strong> zum Thema, Zweck der Rede nennen. In deiner Mappe: Die Fantasiereise („Zeitreise“) war „sehr gut, Publikum aktiv“, der Einstieg mit Zitaten und Fragen „gut“, die rein persönliche Einleitung „zu persönlich, nicht spannend“.</td></tr>
+      <tr><td>Hauptteil</td><td>Informieren (Istzustand), argumentieren, belegen (Experten, Studien), Gegenargumente <strong>entkräften</strong>. Roter Faden vom Ziel bis zum Appell. Nach jedem Argument ein Absatz.</td></tr>
+      <tr><td>Schluss</td><td>Standpunkt wiederholen, <strong>Appell</strong>, verabschieden („Herzlichen Dank für Ihre Aufmerksamkeit“).</td></tr>
+    </table></div>
+    <p style="margin-top:10px"><strong>Formales:</strong> 540 bis 660 Wörter (oder 405 bis 495), Absätze mit Leerzeilen. Zeit: Präsens, Perfekt, Futur. Rhetorische Mittel sind erwünscht. Sprache zielgruppengerecht.</p>
+    <p><strong>Wir-Gefühl:</strong> „Gemeinsam können wir …“, „Es geht nicht nur um …“, „Sie werden mir zustimmen, wenn ich behaupte …“. <strong>Einwand aufgreifen:</strong> „Ich kann Ihren Einwand förmlich hören.“</p>
+  </div>
+
+  <div class="card topic">
+    <h3>Das Argument: die drei B</h3>
+    <p><strong>Behauptung, Begründung, Beispiel (Beleg).</strong> Die Begründung muss <em>haltbar</em> (richtig) und <em>relevant</em> (bezieht sich auf die Behauptung) sein.</p>
+    <div class="tablewrap wrapcol"><table>
+      <tr><th>Typ</th><th>Bedeutung</th></tr>
+      <tr><td>Faktenargument</td><td>überprüfbare Tatsachen, Statistiken, Studien (Achtung: Einzelfall zählt nicht)</td></tr>
+      <tr><td>Normatives Argument</td><td>beruft sich auf anerkannte Werte, Moral, Religion, Gesetze</td></tr>
+      <tr><td>Autoritätsargument</td><td>beruft sich auf Experten oder Autoritäten</td></tr>
+      <tr><td>Analogiebeweis</td><td>Vergleich mit einem anderen, leicht verständlichen Bereich</td></tr>
+    </table></div>
+    <p style="margin-top:10px"><strong>Vermeide:</strong> Vorurteile, Verallgemeinerungen, abgegriffene Floskeln, untypische Einzelfälle.</p>
+  </div>
+
+  <div class="card topic">
+    <h3>Konzessiv argumentieren</h3>
+    <p>Zuerst ein <strong>Zugeständnis</strong> („Es stimmt, dass …“), dann die <strong>Entkräftigung</strong> („doch vielmehr …“, „allerdings …“, „schwerer wiegt jedoch …“). So nimmst du Kritiker ernst und widerlegst Einwände im Voraus.</p>
+    <p><strong>Zwei Strukturen:</strong> Fünf-Satz-Methode (Einleitung, Argument, Gegenargument 1, Gegenargument 2, Schlussfolgerung) und <strong>Sanduhr-Methode</strong> (von stark zu schwach beim Gegenargument, Drehpunkt, dann von schwach zu stark bei den eigenen Argumenten).</p>
+  </div>
+
+  <div class="card topic">
+    <h3>Antike Rede</h3>
+    <div class="tablewrap wrapcol"><table>
+      <tr><th>Redegattung</th><th>Ziel</th><th>Ort</th><th>Zeit</th></tr>
+      <tr><td>Gerichtsrede (genus iudiciale)</td><td>Urteil fällen</td><td>vor Gericht</td><td>Vergangenheit</td></tr>
+      <tr><td>Beratungsrede (genus deliberativum)</td><td>Entscheidung fällen</td><td>Versammlung</td><td>Zukunft</td></tr>
+      <tr><td>Lobrede (genus demonstrativum)</td><td>Genießen</td><td>verschiedene Anlässe</td><td>Gegenwart</td></tr>
+    </table></div>
+    <p style="margin-top:10px"><strong>Die Meinungsrede gehört zur Beratungsrede:</strong> Man spricht mit einer Menschenmenge und versucht, sie von einer Meinung zu überzeugen.</p>
+    <p><strong>Aufbau der antiken Rede:</strong> exordium (Einleitung), narratio (Sachverhalt), argumentatio (Beweisführung), peroratio (Schluss).</p>
+    <p><strong>Vier Stilideale (virtutes elocutionis):</strong> aptum (Angemessenheit), puritas (grammatische Korrektheit), perspicuitas (Klarheit), ornatus (Schmuck, zum Beispiel Anapher, Klimax, Inversion).</p>
+    <p><strong>Berühmte Redner:</strong> Cicero (Reden gegen Catilina und Verres), Caesar (Gallischer Krieg), Marcus Antonius (<em>de ratione dicendi</em>). Deine Hausübung: Otto von Bismarck („Blut und Eisen“), Marie Juchacz (erste Rede einer Frau), Ernst Reuter („Schaut auf diese Stadt“). Überlege dir, welche Stilmittel diese Reden einsetzen.</p>
+  </div>
+
+  <div class="card topic">
+    <h3>Sprichwörter aus deiner Mappe</h3>
+    <div class="tablewrap wrapcol"><table>
+      <tr><th>Sprichwort</th><th>Bedeutung</th></tr>
+      <tr><td>Einem geschenkten Gaul schaut man nicht ins Maul.</td><td>Geschenke nicht kritisieren.</td></tr>
+      <tr><td>Reden ist Silber, Schweigen ist Gold.</td><td>Manchmal ist es besser, leise zu sein.</td></tr>
+      <tr><td>Wenn dem Esel zu wohl wird, geht er aufs Eis tanzen.</td><td>Nicht zu übermütig werden.</td></tr>
+      <tr><td>Was du heute kannst besorgen, das verschiebe nicht auf morgen.</td><td>Erledige rechtzeitig.</td></tr>
+      <tr><td>Ohne Fleiß kein Preis.</td><td>Erfolg braucht Anstrengung.</td></tr>
+      <tr><td>Es ist noch kein Meister vom Himmel gefallen.</td><td>Übung macht besser.</td></tr>
+      <tr><td>Schuster, bleib bei deinem Leisten!</td><td>Kümmere dich um das, was du kannst.</td></tr>
+      <tr><td>Der Spatz in der Hand ist besser als die Taube auf dem Dach.</td><td>Sicheres ist besser als Ungewisses.</td></tr>
+      <tr><td>Morgenstund hat Gold im Mund.</td><td>Frühes Aufstehen lohnt sich.</td></tr>
+      <tr><td>Man soll den Tag nicht vor dem Abend loben.</td><td>Abwarten, bevor man etwas beurteilt.</td></tr>
+      <tr><td>Der Apfel fällt nicht weit vom Stamm.</td><td>Kinder ähneln ihren Eltern.</td></tr>
+      <tr><td>Manchmal benehmen sich Menschen wie Elefanten im Porzellanladen.</td><td>ungeschickt</td></tr>
+      <tr><td>Im Wein liegt die Wahrheit.</td><td>Betrunkene sagen die Wahrheit.</td></tr>
+      <tr><td>Du bist das, was du tust, nicht das, was du sagst.</td><td>Taten zählen mehr als Worte.</td></tr>
+      <tr><td>Lügen haben kurze Beine.</td><td>Lügen fliegen auf.</td></tr>
+      <tr><td>Jeder ist seines eigenen Glückes Schmied.</td><td>Jeder beeinflusst sein eigenes Glück.</td></tr>
+      <tr><td>Erfahrung ist die beste Lehrmeisterin.</td><td>Aus Erfahrung lernt man am besten.</td></tr>
+      <tr><td>Was Hänschen nicht lernt, lernt Hans nimmermehr.</td><td>Als Kind lernt man leichter.</td></tr>
+    </table></div>
+  </div>
+</section>
+
+<!-- ===================== RHETORIK ===================== -->
+<section id="rhetorik" data-topic="text">
+  <h2>Rhetorische Mittel</h2>
+  <p class="lead">Erkennen, benennen, Wirkung erklären. Die Wirkung ist oft die wichtigste Frage.</p>
+
+  <div class="note"><p><strong>Merke dir die Wirkung zuerst:</strong> Wiederholungen <em>betonen</em>, Gegensätze <em>verdeutlichen</em>, Bilder <em>veranschaulichen</em>, Steigerungen <em>erhöhen die Intensität</em>, Fragen <em>beziehen das Publikum ein</em>.</p></div>
+
+  <h3 class="qhead">Wiederholung, Reihung, Steigerung</h3>
+  <div class="tablewrap wrapcol"><table>
+    <tr><th>Mittel</th><th>Erklärung</th><th>Beispiel</th></tr>
+    <tr><td>Anapher</td><td>Wiederholung eines Wortes am Satz- oder Versanfang</td><td class="ex">Er hasste die Fabrik, er hasste seine Arbeit …</td></tr>
+    <tr><td>Epipher</td><td>Wiederholung am Satz- oder Versende</td><td class="ex">Sie haben von wegen der Trunkenheit … Und haben von wegen der Trunkenheit …</td></tr>
+    <tr><td>Parallelismus</td><td>gleichartige Satzkonstruktion</td><td class="ex">Heiß ist die Liebe, kalt ist der Schnee.</td></tr>
+    <tr><td>Klimax</td><td>stufenweise Steigerung</td><td class="ex">Für diese Arbeit brauchen wir Tage, Wochen, Monate!</td></tr>
+    <tr><td>Trikolon</td><td>Reihe aus drei Teilen</td><td class="ex">Er kam, er sah, er siegte!</td></tr>
+    <tr><td>Akkumulation</td><td>Aufzählung</td><td class="ex">Herzinfarkte, Schlaganfälle, Depressionen</td></tr>
+    <tr><td>Asyndeton</td><td>Wörter ohne verbindende Konjunktion</td><td class="ex">Alles rennt, rettet, flüchtet …</td></tr>
+    <tr><td>Tautologie</td><td>Häufung gleichbedeutender Ausdrücke</td><td class="ex">immer und ewig</td></tr>
+    <tr><td>Emphase</td><td>Nachdruck, besondere Hervorhebung</td><td class="ex">Ich würde so etwas nie tun.</td></tr>
+  </table></div>
+
+  <h3 class="qhead">Gegensatz und Spiel mit dem Sinn</h3>
+  <div class="tablewrap wrapcol"><table>
+    <tr><th>Mittel</th><th>Erklärung</th><th>Beispiel</th></tr>
+    <tr><td>Antithese</td><td>Gegenüberstellung von Gegensätzen</td><td class="ex">gut und böse, reich und arm</td></tr>
+    <tr><td>Oxymoron</td><td>zwei sich widersprechende Begriffe verbunden</td><td class="ex">alter Knabe, helldunkel</td></tr>
+    <tr><td>Paradox</td><td>scheinbarer Widerspruch</td><td class="ex">Weniger ist mehr! Das Leben ist der Tod …</td></tr>
+    <tr><td>Chiasmus</td><td>Überkreuzstellung</td><td class="ex">Die Kunst ist lang und kurz ist unser Leben.</td></tr>
+    <tr><td>Ironie</td><td>Gegenteil dessen, was gemeint ist</td><td class="ex">Du bist mir vielleicht ein Held!</td></tr>
+    <tr><td>Sarkasmus</td><td>zu Hohn und Spott gesteigerte Ironie</td><td class="ex">Bin ich dein Diener?</td></tr>
+    <tr><td>Litotes</td><td>Verneinung des Gegenteils</td><td class="ex">Er freut sich nicht wenig.</td></tr>
+    <tr><td>Hyperbel</td><td>Übertreibung</td><td class="ex">fuchsteufelswild, blitzschnell</td></tr>
+    <tr><td>Understatement</td><td>ironische Herabsetzung</td><td class="ex">Goethe war ein ziemlich guter Dichter.</td></tr>
+    <tr><td>Euphemismus</td><td>beschönigender Ausdruck</td><td class="ex">entschlafen statt sterben</td></tr>
+    <tr><td>Wortspiel</td><td>geistreiches Spielen mit Ausdrücken, witzige Wirkung</td><td class="ex">… warum der Mensch am End das Maul hält (Heine)</td></tr>
+  </table></div>
+
+  <h3 class="qhead">Bildhafte Sprache</h3>
+  <div class="tablewrap wrapcol"><table>
+    <tr><th>Mittel</th><th>Erklärung</th><th>Beispiel</th></tr>
+    <tr><td>Metapher</td><td>Ersatz durch einen bildhaften Ausdruck, ohne „wie“</td><td class="ex">Er hat nur Stroh im Kopf.</td></tr>
+    <tr><td>Vergleich</td><td>bildhafter Hinweis mit „wie“</td><td class="ex">Er hat Augen wie ein Luchs.</td></tr>
+    <tr><td>Personifikation</td><td>Vermenschlichung von Dingen oder Begriffen</td><td class="ex">Mein Auto wollte nicht auf mich hören.</td></tr>
+    <tr><td>Allegorie</td><td>bildhafte Darstellung eines abstrakten Begriffs</td><td class="ex">Knochenmann mit Sense (Tod)</td></tr>
+    <tr><td>Symbol</td><td>Sinnbild, konkrete Bezeichnung mit abstrakter Bedeutung</td><td class="ex">Rose = Liebe</td></tr>
+    <tr><td>Metonymie</td><td>Ersatz durch verwandten Begriff</td><td class="ex">Die Violetten (Fußballverein)</td></tr>
+    <tr><td>Periphrase</td><td>Umschreibung</td><td class="ex">das Weiße Haus, das Auge des Gesetzes</td></tr>
+    <tr><td>Synästhesie</td><td>Verbindung verschiedener Sinneseindrücke</td><td class="ex">goldenen wehn die Töne nieder</td></tr>
+    <tr><td>Katachrese</td><td>Bildbruch</td><td class="ex">Der Schwerpunkt gipfelt in der Frage …</td></tr>
+    <tr><td>Anspielung</td><td>versteckter Hinweis auf eine Person oder Begebenheit</td><td class="ex"></td></tr>
+  </table></div>
+
+  <h3 class="qhead">Klang, Wortwahl, Satzbau</h3>
+  <div class="tablewrap wrapcol"><table>
+    <tr><th>Mittel</th><th>Erklärung</th><th>Beispiel</th></tr>
+    <tr><td>Alliteration</td><td>gleicher Anfangsbuchstabe</td><td class="ex">Milch macht müde Männer munter.</td></tr>
+    <tr><td>Lautmalerei</td><td>ahmt Klang oder Naturlaut nach</td><td class="ex">knistern, klirren, kikeriki</td></tr>
+    <tr><td>Neologismus</td><td>Wortneuschöpfung</td><td class="ex">simsen (SMS)</td></tr>
+    <tr><td>Archaismus</td><td>veralteter Ausdruck</td><td class="ex">Jungfer statt Mädchen</td></tr>
+    <tr><td>Refrain</td><td>ständig wiederkehrender Reim</td><td class="ex">(bei Liedern)</td></tr>
+    <tr><td>Rhetorische Frage</td><td>Scheinfrage, Antwort ist schon klar</td><td class="ex">Wann wird das wohl ein Ende nehmen?</td></tr>
+    <tr><td>Slogan</td><td>Schlagwort, Programm verkürzt</td><td class="ex">Volk ohne Raum</td></tr>
+    <tr><td>Superlativ</td><td>Wort in Steigerungsform</td><td class="ex">das schönste Auto</td></tr>
+    <tr><td>Synonym</td><td>sinnverwandtes Wort</td><td class="ex">Kopf, Haupt</td></tr>
+    <tr><td>Inversion</td><td>Umstellung normaler Wortfolge</td><td class="ex">Vater unser</td></tr>
+    <tr><td>Ellipse</td><td>verkürzter Satz durch Auslassung</td><td class="ex">Ende gut, alles gut.</td></tr>
+    <tr><td>Parenthese</td><td>Einschub, oft mit Gedankenstrichen</td><td class="ex">Dieses Gesetz – das haben wir immer gefordert – muss verbessert werden.</td></tr>
+    <tr><td>Enjambement</td><td>Zeilensprung: Der Satz endet nicht am Zeilenende, sondern geht in der nächsten Zeile weiter</td><td class="ex">(bei Gedichten)</td></tr>
+    <tr><td>Apostrophe</td><td>Anrede abwesender Personen oder Dinge</td><td class="ex">Saget, Steine, mir an, oh sprecht (Goethe)</td></tr>
+    <tr><td>Zeugma</td><td>ein Verb für zwei verschiedene Objekte</td><td class="ex">Er stahl mein Herz und dann meine Brieftasche.</td></tr>
+  </table></div>
+
+  <div class="card topic">
+    <h3>Satzbau und Stil</h3>
+    <ul>
+      <li><strong>Parataxe:</strong> Hauptsätze nebeneinander. <span class="ex">Die Freunde trafen sich. Das Kino lief an.</span></li>
+      <li><strong>Hypotaxe:</strong> Haupt- und Nebensätze ineinander. <span class="ex">Als der Mann, der sehr betrunken war, aus der Kneipe trat, stürzte er.</span></li>
+      <li><strong>Nominalstil:</strong> viele Substantive (Amtsdeutsch). <strong>Verbalstil:</strong> viele Verben.</li>
+      <li><strong>Stilebenen:</strong> naiv (Kindersprache), einfach (Alltagssprache), gehoben, gewählt, poetisch (dichterisch), antiquiert (veraltet).</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ===================== ZUSAMMENFASSUNG ===================== -->
+<section id="zf" data-topic="text">
+  <h2>Zusammenfassung</h2>
+  <p class="lead">Neutral, in eigenen Worten, kein Urteil.</p>
+
+  <div class="card topic">
+    <h3>Merkmale</h3>
+    <div class="tablewrap wrapcol"><table>
+      <tr><td>Inhalt</td><td>Wesentliches in eigenen Worten, <strong>stark verkürzt</strong>, <strong>keine Wertung und keine Interpretation</strong>.</td></tr>
+      <tr><td>Absicht</td><td>Leser erhalten rasch Informationen und sparen sich die Lektüre.</td></tr>
+      <tr><td>Sprache</td><td>sachlich-neutral, <strong>Präsens</strong>, möglichst keine direkten Zitate. Meinungen des Autors in <strong>indirekter Rede (Konjunktiv)</strong>.</td></tr>
+      <tr><td>Umfang</td><td>meist <strong>270 bis 330 Wörter</strong>, seltener 405 bis 495. Absätze mit Leerzeilen.</td></tr>
+    </table></div>
+  </div>
+
+  <div class="card topic">
+    <h3>Gliederung</h3>
+    <ol>
+      <li><strong>Einleitung (Basissatz):</strong> Autor/in, Titel, Textsorte, Thema, Erscheinungsort und Datum, Inhalt in einem Satz.
+        <p class="ex">„Im Artikel ‚Der Sozialroboter hilft – aber wie viel Künstlichkeit ertragen wir?‘ von Dorothee Vögeli, erschienen am 9. Februar 2022 in der Neuen Zürcher Zeitung, geht es um den Einsatz intelligenter Maschinen im Gesundheitsbereich.“</p>
+      </li>
+      <li><strong>Hauptteil:</strong> Kernaussagen in der Reihenfolge des Originals, mit Bindewörtern (obwohl, während, zwar … aber). Meinungen des Autors im Konjunktiv.</li>
+    </ol>
+  </div>
+
+  <div class="card topic">
+    <h3>Schritte</h3>
+    <ol>
+      <li><strong>Planen:</strong> Operatoren unterstreichen, Text in Farben markieren (eine Farbe pro Aufgabe), Struktur klären, Stichworte notieren.</li>
+      <li><strong>Verfassen:</strong> Basissatz, Hauptteil in eigenen Worten.</li>
+      <li><strong>Überarbeiten:</strong> Alle Operatoren erfüllt? Konjunktiv? Wortanzahl? Verständlich ohne Original?</li>
+    </ol>
+    <p><strong>Beispiel-Aufgabe aus deiner Mappe:</strong> „Intelligente Maschinen im Gesundheitsbereich.“ Nenne die aktuellen Einsatzbereiche und gib Chancen und Grenzen wieder.</p>
+    <p><strong>Inhaltskern des Textes:</strong> Lio, ein Sozialroboter in Zürcher Altersheimen, bringt Neugier und entlastet Personal. Einsatz in Chirurgie (Präzisionsarbeit), Diagnose (Computertomografie) und Psychiatrie (Programme erkennen Krankheitstypen). Chancen: genauere Diagnosen, weniger Fehler, Chatbots als Hilfe. Grenzen: Der Mensch ist komplex, Maschinen können Gefühl nicht ersetzen, Datenschutz und Vertrauen offen, Fachpersonal bleibt nötig.</p>
+  </div>
+</section>
+
+<!-- ===================== KONJUNKTIV ===================== -->
+<section id="konjunktiv" data-topic="gram">
+  <h2>Indirekte Rede und Konjunktiv</h2>
+  <p class="lead">Fremde Aussagen wiedergeben und trotzdem Abstand halten.</p>
+
+  <div class="card topic">
+    <h3>Verbmodus</h3>
+    <ul>
+      <li><strong>Indikativ:</strong> Wirklichkeit.</li>
+      <li><strong>Konjunktiv:</strong> Möglichkeit, Bitte, Wunsch, indirekte Rede.</li>
+      <li><strong>Imperativ:</strong> Befehl.</li>
+    </ul>
+  </div>
+
+  <div class="grid">
+    <div class="card topic">
+      <h3>Konjunktiv I</h3>
+      <p>Verbstamm + Endung.</p>
+      <p><strong>tragen:</strong> ich trage, du tragest, er/sie/es trage, wir tragen, ihr traget, sie tragen</p>
+      <p><strong>sein:</strong> ich sei, du sei(e)st, er/sie/es sei, wir seien, ihr seiet, sie seien</p>
+    </div>
+    <div class="card topic">
+      <h3>Konjunktiv II</h3>
+      <p>Basiert auf dem <strong>Präteritum</strong>, bei starken Verben mit Umlaut.</p>
+      <p><strong>kommen</strong> kam: ich käme, du kämest, er käme, wir kämen, ihr kämet, sie kämen</p>
+      <p><strong>tragen</strong> trug: ich trüge. <strong>schlafen:</strong> ich schliefe.</p>
+      <p>Schwache Verben sehen gleich aus wie das Präteritum, darum <strong>würde-Form</strong>: suchen, suchte, ich <strong>würde suchen</strong>.</p>
+    </div>
+  </div>
+
+  <div class="note">
+    <p><strong>Regel für die indirekte Rede:</strong></p>
+    <ol>
+      <li>Nimm <strong>Konjunktiv I</strong>.</li>
+      <li>Ist er <strong>gleich wie der Indikativ</strong> (zum Beispiel „sie tragen“, „wir haben“), nimm <strong>Konjunktiv II</strong>.</li>
+      <li>Ist auch der gleich wie das Präteritum, nimm <strong>würde + Infinitiv</strong>.</li>
+      <li><strong>Vergangenheit:</strong> er <em>sei</em> gewesen, er <em>habe</em> gesagt.</li>
+    </ol>
+  </div>
+
+  <div class="card topic">
+    <h3>Umformen: was sich ändert</h3>
+    <ul>
+      <li><strong>Einleitung:</strong> Der Mitarbeiter gab bekannt, … (Komma, oft mit <em>dass</em>)</li>
+      <li><strong>Pronomen:</strong> ich wird er/sie, du wird ich/er.</li>
+      <li><strong>Zeit und Ort:</strong> heute wird an diesem Tag, gestern wird am Vortag, morgen wird am nächsten Tag, hier wird dort.</li>
+      <li><strong>Fragen:</strong> mit <em>ob</em> oder Fragewort. <span class="ex">Sie fragte, ob …</span></li>
+    </ul>
+    <h3 style="margin-top:12px">Lösungsvorschläge zu A5 aus deinem Buch</h3>
+    <div class="tablewrap wrapcol"><table>
+      <tr><th>Direkt</th><th>Indirekt</th></tr>
+      <tr><td>Der Mitarbeiter gibt bekannt: „Hiermit kündige ich meine Stelle fristlos.“</td><td>Der Mitarbeiter gab bekannt, er kündige seine Stelle fristlos.</td></tr>
+      <tr><td>Sandra warf ihm vor: „Du hast schon wieder vergessen einzukaufen.“</td><td>Sandra warf ihm vor, er habe schon wieder vergessen einzukaufen.</td></tr>
+      <tr><td>Die Kollegin lästerte: „Gestern machte Marina schon wieder länger Pause als erlaubt.“</td><td>Die Kollegin lästerte, Marina habe am Vortag schon wieder länger Pause gemacht als erlaubt.</td></tr>
+      <tr><td>Der Vortragende erklärte: „Diese Symptome treten vermehrt bei älteren Patienten auf.“</td><td>Der Vortragende erklärte, diese Symptome träten vermehrt bei älteren Patienten auf. <span class="ex">(Konjunktiv I „treten“ = Indikativ, darum Konjunktiv II)</span></td></tr>
+      <tr><td>Die Kundin fragte nach: „Werden Sie das Produkt anstandslos zurücknehmen, wenn es mir doch nicht gefällt?“</td><td>Die Kundin fragte nach, ob sie das Produkt anstandslos zurücknehmen würden, wenn es ihr doch nicht gefalle.</td></tr>
+    </table></div>
+  </div>
+
+  <div class="card topic">
+    <h3>Formen üben (A3)</h3>
+    <div class="tablewrap wrapcol"><table>
+      <tr><th>Verbform</th><th>Konjunktiv I</th><th>Konjunktiv II</th></tr>
+      <tr><td>sie tragen</td><td>sie tragen</td><td>sie trügen</td></tr>
+      <tr><td>du suchst</td><td>du suchest</td><td>du suchtest / würdest suchen</td></tr>
+      <tr><td>ich fahre</td><td>ich fahre</td><td>ich führe</td></tr>
+      <tr><td>es weiß</td><td>es wisse</td><td>es wüsste</td></tr>
+      <tr><td>ihr denkt</td><td>ihr denket</td><td>ihr dächtet</td></tr>
+      <tr><td>wir hoffen</td><td>wir hoffen</td><td>wir hofften / würden hoffen</td></tr>
+      <tr><td>sie kann</td><td>sie könne</td><td>sie könnte</td></tr>
+      <tr><td>du meinst</td><td>du meinest</td><td>du meintest / würdest meinen</td></tr>
+      <tr><td>ich muss</td><td>ich müsse</td><td>ich müsste</td></tr>
+      <tr><td>es gefällt</td><td>es gefalle</td><td>es gefiele</td></tr>
+      <tr><td>er stößt</td><td>er stoße</td><td>er stieße</td></tr>
+      <tr><td>es wächst</td><td>es wachse</td><td>es wüchse</td></tr>
+      <tr><td>sie hält</td><td>sie halte</td><td>sie hielte</td></tr>
+    </table></div>
+  </div>
+</section>
+
+<!-- ===================== FEHLER ===================== -->
+<section id="fehler" data-topic="gram">
+  <h2>Ausdruck, R-, G- und B-Fehler</h2>
+  <p class="lead">Aus deiner Schularbeit abgeleitet: Hier wurde am meisten angestrichen.</p>
+
+  <div class="card topic">
+    <h3>Was die Zeichen am Rand bedeuten</h3>
+    <ul>
+      <li><strong>A</strong> = Ausdruck (zu ungenau oder umgangssprachlich)</li>
+      <li><strong>B</strong> = Beistrich</li>
+      <li><strong>G</strong> = Grammatik</li>
+      <li><strong>R</strong> = Rechtschreibung</li>
+    </ul>
+    <p><span class="tag">Zusatz</span> Andere Zeichen wie „Wer?“, „Z“ oder „SZ“ habe ich als „Wer ist gemeint?“ und Zeichensetzung gelesen. Frag nach, wenn du sicher sein willst.</p>
+    <p><strong>Deine Rückmeldungen:</strong> Zusammenfassung: Inhalte fehlten oder waren ungenau, schwere sprachliche Mängel. Meinungsrede: oberflächlich, viele Ausdrucksmängel. Tipp: Begründe mehr („Warum?“) und prüfe Beistriche.</p>
+  </div>
+
+  <div class="card topic">
+    <h3>Beistriche: Kurzregeln <span class="tag">Zusatz</span></h3>
+    <ul>
+      <li><strong>Nebensätze</strong> werden immer abgetrennt: <span class="ex">Er sagt, dass es schwierig sei.</span></li>
+      <li><strong>Relativsätze:</strong> <span class="ex">Die Seite, die Klicks bringt, …</span></li>
+      <li><strong>Aufzählungen</strong> (außer vor „und“, „oder“): <span class="ex">groß, stark, sportlich und schön</span></li>
+      <li><strong>Vor aber, doch, sondern:</strong> <span class="ex">Das ist okay, doch es ist falsch zu glauben, …</span></li>
+      <li><strong>Infinitivgruppen</strong> mit <em>um, ohne, statt, anstatt, außer, als</em>: Beistrich. <span class="ex">Er muss groß sein, um als Mann zu gelten.</span></li>
+      <li><strong>Einschübe und Zusätze</strong> (Appositionen) werden von beiden Seiten abgetrennt.</li>
+    </ul>
+  </div>
+
+  <div class="card topic">
+    <h3>Typische Fehler aus deiner Schularbeit</h3>
+    <div class="tablewrap wrapcol"><table>
+      <tr><th>Statt</th><th>Besser</th></tr>
+      <tr><td>Ein Experte glaube, Pubertät <em>wäre</em> eine Phase …</td><td>Ein Experte glaube, die Pubertät <em>sei</em> eine Phase, in der …</td></tr>
+      <tr><td>Doch es <em>solle</em> immer schwerer ein Mann zu sein</td><td>Doch es <em>werde</em> immer schwerer, ein Mann zu sein, …</td></tr>
+      <tr><td>Er glaube Feminismus <em>wäre</em> gut doch Männer …</td><td>Er glaube, der Feminismus <em>sei</em> gut, doch Männer …</td></tr>
+      <tr><td>Er <em>war</em> früher Feminist, doch jetzt nicht mehr.</td><td>Er <em>sei</em> früher Feminist <em>gewesen</em>, doch jetzt nicht mehr. (Immer prüfen: Gibt jemand eine Meinung wieder? Dann Konjunktiv.)</td></tr>
+      <tr><td>Ausdruck „bekommen“ (Hass, Zwang, Bodydysmorphie)</td><td><em>entwickeln</em></td></tr>
+      <tr><td>Ausdruck „kommen viele Gefahren“</td><td><em>gehen Gefahren aus</em>, <em>bestehen Gefahren</em></td></tr>
+      <tr><td>Ausdruck „vereinfacht“ (Männlichkeit)</td><td><em>reduziert</em> auf Aussehen</td></tr>
+      <tr><td>„Ich bitte Sie, fallen sie nicht auf …“</td><td>„Ich bitte Sie: Fallen Sie nicht auf diese Propaganda herein.“ (Anrede <em>Sie</em> großschreiben)</td></tr>
+      <tr><td>Behauptungen ohne Begründung („Das ist ein großes Problem.“)</td><td>Begründen: <em>Warum?</em> Behauptung, Begründung, Beispiel</td></tr>
+    </table></div>
+  </div>
+</section>
+
+<!-- ===================== ABFRAGE ===================== -->
+<section id="abfrage">
+  <h2>Abfrage</h2>
+  <p class="lead">Lies die Frage, antworte laut und klappe erst dann auf.</p>
+  <div class="toolbar">
+    <button type="button" id="open-all">Alle aufklappen</button>
+    <button type="button" id="close-all">Alle zuklappen</button>
+    <button type="button" id="shuffle">Mischen</button>
+  </div>
+
+  <div id="cards">
+
+    <details class="q" data-topic="aufk"><summary>Was bedeutet „Licht“ in der Aufklärung?</summary><div class="a">Wissen und Vernunft. Aufklärung bringt Licht in die Dunkelheit der Unwissenheit. Jeder soll mit eigener Vernunft denken.</div></details>
+    <details class="q" data-topic="aufk"><summary>Rationalismus und Empirismus: Was ist der Unterschied?</summary><div class="a">Rationalismus: Wissen entsteht durch Vernunft und logisches Denken. Empirismus: Wissen entsteht durch Erfahrung und Beobachtung.</div></details>
+    <details class="q" data-topic="aufk"><summary>Nenne drei Trugbilder nach Bacon und ein Beispiel.</summary><div class="a">Vermenschlichen (nur aus eigener Sicht urteilen), Persönlichkeit (Erziehung und Erfahrungen prägen), Gemeinschaft (Umfeld beeinflusst), Traditionen (man glaubt etwas, weil man es immer so tat). Überwinden: kritisch denken, eigene Erfahrung, Meinungen hinterfragen.</div></details>
+    <details class="q" data-topic="aufk"><summary>Was ist aufgeklärter Absolutismus?</summary><div class="a">Der König behält die absolute Macht, verspricht aber Reformen und handelt nach Vernunft, um den Staat zu verbessern.</div></details>
+    <details class="q" data-topic="aufk"><summary>Deismus, Pantheismus, Pietismus: Erkläre jeden in einem Satz.</summary><div class="a">Deismus: Gott schuf die Welt, greift aber nicht mehr ein. Pantheismus: Gott ist eins mit Natur und Kosmos. Pietismus: persönliche, gefühlsbetonte Frömmigkeit, Bibel- und Laienbewegung.</div></details>
+    <details class="q" data-topic="aufk"><summary>Intensives und extensives Lesen?</summary><div class="a">Intensiv: wenige Texte genau lesen (Bibel). Extensiv: viele Texte lesen, informiert sein (Zeitungen, Zeitschriften, Bücher, Lesegesellschaften).</div></details>
+    <details class="q" data-topic="aufk"><summary>Welche Aufgabe hat Literatur in der Aufklärung? Welche Gattungen?</summary><div class="a">Aufklären, Wissen vermitteln, selbstständiges Denken. Zeitschriften (Wissen), Fabeln (moralische Lehren), Romane (gesellschaftliche Probleme), Dramen (belehren, Nachdenken).</div></details>
+    <details class="q" data-topic="aufk"><summary>Gottsched gegen Lessing?</summary><div class="a">Gottsched: Regeln und Ordnung. Lessing: Freiheit und Natürlichkeit.</div></details>
+    <details class="q" data-topic="aufk"><summary>Was ist ein bürgerliches Trauerspiel? Nenne Merkmale und Beispiele.</summary><div class="a">Tragödie, in der ein einfacher Bürger Protagonist ist. Realistisch, Prosa, bürgerliches Haus, Thema Standesunterschiede. Bruch mit der Ständeklausel. Beispiele: <em>Miss Sara Sampson</em>, <em>Emilia Galotti</em>, <em>Kabale und Liebe</em>, <em>Maria Magdalena</em>.</div></details>
+    <details class="q" data-topic="aufk"><summary>Was versteht man unter der Ständeklausel? Wie geht Lessing damit um?</summary><div class="a">Nur Adelige durften Helden einer Tragödie sein. Lessing stellt Bürger in den Mittelpunkt und bricht so mit der Tradition. Er wählt Prosa, um natürlich zu wirken.</div></details>
+    <details class="q" data-topic="aufk"><summary>Fasse <em>Emilia Galotti</em> in fünf Sätzen zusammen.</summary><div class="a">1 Der Prinz begehrt die bürgerliche Emilia, die am selben Tag heiraten soll. 2 Er bedrängt sie in der Kirche. 3 Auf Marinellis Intrige wird der Bräutigam Appiani ermordet. 4 Orsina klärt Odoardo auf und gibt ihm einen Dolch. 5 Emilia bittet ihren Vater, sie zu töten, damit sie der Verführung nicht erliegt. Odoardo ersticht sie.</div></details>
+    <details class="q" data-topic="aufk"><summary>Sieg oder Niederlage: Emilias Tod?</summary><div class="a">Beides. Moralischer Sieg, weil ihre Tugend unversehrt bleibt, aber tragische Niederlage, weil sie der Gewalt des Hofes nichts entgegensetzen kann. Zitat: „Eine Rose gebrochen, ehe der Sturm sie entblättert.“</div></details>
+    <details class="q" data-topic="aufk"><summary>Aufbau eines Dramas in 5 Akten?</summary><div class="a">Exposition, erregendes Moment, Peripetie, retardierendes Moment, Katastrophe.</div></details>
+
+    <details class="q" data-topic="sud"><summary>Was ist das Genie im Sturm und Drang?</summary><div class="a">Eigenwillig, schöpferisch, ein Original. Lässt sich nicht von Regeln einzwängen. Dichter als Schöpfer ohne Vorbild. Vorbild: Shakespeare.</div></details>
+    <details class="q" data-topic="sud"><summary>Warum ist Prometheus die Verkörperung des Sturm und Drang?</summary><div class="a">Er lehnt sich gegen die Götter auf, ist frei, kreativ und gefühlvoll, erschafft Menschen nach seinem Bild und braucht keine Götter. Er verkörpert das schöpferische Genie.</div></details>
+    <details class="q" data-topic="sud"><summary>Prometheus und Zeus: Wie unterscheiden sie sich?</summary><div class="a">Prometheus: trotzig, frei, gefühlvoll, rebellisch, kreativ, unabhängig. Zeus: spöttisch, abhängig, herzlos, untätig, hilflos. Zeus fühlt sich von Prometheus herausgefordert und reagiert mit Macht.</div></details>
+    <details class="q" data-topic="sud"><summary>Nenne vier Unterschiede zwischen Aufklärung und Sturm und Drang.</summary><div class="a">Vernunft gegen Gefühl, Regeln gegen Freiheit, Belehrung gegen Originalität, maßvolle gegen expressive Sprache.</div></details>
+
+    <details class="q" data-topic="sud"><summary>Werther: Gattung, Autor, Erzählform?</summary><div class="a">Briefroman von Goethe (1774). Werther schreibt Briefe an Wilhelm. Ein Herausgeber stellt sie zusammen.</div></details>
+    <details class="q" data-topic="sud"><summary>Wie spiegelt die Natur Werthers Stimmung (10. Mai, 12. Dezember)?</summary><div class="a">10. Mai: Frühlingsmorgen, Sonne, Tal, Glück, Einssein mit Gott und Natur. 12. Dezember: Tauwetter, Flut, Sturm, Abgrund, Verzweiflung und Todessehnsucht. Die Natur ist Spiegel der Seele.</div></details>
+    <details class="q" data-topic="sud"><summary>Wo deutet sich die Katastrophe schon am 10. Mai an?</summary><div class="a">„aber ich gehe darüber zugrunde, ich erliege der Gewalt der Herrlichkeit dieser Erscheinungen.“ Sein Glück ist extrem und kippt leicht.</div></details>
+    <details class="q" data-topic="sud"><summary>Wie sieht Lotte aus? Warum die Klopstock-Szene?</summary><div class="a">Schön, bescheiden, mütterlich (sechs Kinder, Brot). Beim Gewitter sagt sie „Klopstock“. Werther versinkt in Empfindung. Das Gewitter spiegelt sein inneres Gewitter. Die gemeinsame Gefühlswelt verbindet sie.</div></details>
+    <details class="q" data-topic="sud"><summary>Albert und Werther: Wie sehen sie den Selbstmord?</summary><div class="a">Albert: Feigheit, Schwäche, unmoralisch, es ist leichter zu sterben, als ein qualvolles Leben zu ertragen. Werther: keine Feigheit, sondern Stärke. Es kommt auf das Maß des Leidens an (Vergleich mit tödlichem Fieber).</div></details>
+    <details class="q" data-topic="sud"><summary>Wie wurde der Werther aufgenommen?</summary><div class="a">Bestseller, Werther-Fieber und Kult (Mode, Parfüm, Porzellan). Drei Gruppen: Stürmer und Dränger euphorisch, Aufklärer lobten Qualität, aber kritisierten Gefühl statt Vernunft, Klerus (Goeze) sah Todsünde. Wertheriaden: Parodien (Nicolai).</div></details>
+    <details class="q" data-topic="sud"><summary>Beschreibe Werthers Charakter.</summary><div class="a">Sensibel, leidenschaftlich, gefühlsbetont, naturverbunden, kreativ, extrem in der Stimmung, ichbezogen.</div></details>
+
+    <details class="q" data-topic="text"><summary>Aufbau und Ziel einer Meinungsrede?</summary><div class="a">Ziel: überzeugen. Einleitung (Begrüßung, Interesse wecken, Überleitung), Hauptteil (informieren, argumentieren, belegen, entkräften), Schluss (Standpunkt, Appell, verabschieden).</div></details>
+    <details class="q" data-topic="text"><summary>Zu welcher Redegattung gehört die Meinungsrede?</summary><div class="a">Zur Beratungsrede (genus deliberativum): Man spricht mit einer Menge und versucht sie zu überzeugen. Ziel: Entscheidung, Ort: Versammlung, Zeit: Zukunft.</div></details>
+    <details class="q" data-topic="text"><summary>Die vier Stilideale der Rhetorik?</summary><div class="a">aptum (Angemessenheit), puritas (Korrektheit), perspicuitas (Klarheit), ornatus (Schmuck).</div></details>
+    <details class="q" data-topic="text"><summary>Wie ist ein vollständiges Argument aufgebaut? Nenne Argumenttypen.</summary><div class="a">Behauptung, Begründung, Beispiel. Typen: Fakten-, normatives, Autoritäts-, Analogieargument.</div></details>
+    <details class="q" data-topic="text"><summary>Was heißt konzessiv argumentieren?</summary><div class="a">Zugeständnis an die Gegenseite („Es stimmt, dass …“) plus Entkräftigung („doch vielmehr …“). Man nimmt Einwände ernst und widerlegt sie.</div></details>
+    <details class="q" data-topic="text"><summary>Anapher, Antithese, Klimax: Erkläre jeweils mit Beispiel und Wirkung.</summary><div class="a">Anapher: gleicher Satzanfang (Er hasste die Fabrik, er hasste seine Arbeit). Wirkung: Betonung. Antithese: Gegensatz (gut und böse). Wirkung: Verdeutlichung. Klimax: Steigerung (Tage, Wochen, Monate). Wirkung: Intensität.</div></details>
+    <details class="q" data-topic="text"><summary>Metapher oder Vergleich?</summary><div class="a">Vergleich hat „wie“ (Augen wie ein Luchs), Metapher nicht (Er hat nur Stroh im Kopf).</div></details>
+    <details class="q" data-topic="text"><summary>Parataxe, Hypotaxe, Enjambement, Chiasmus?</summary><div class="a">Parataxe: Hauptsätze nebeneinander. Hypotaxe: Haupt- und Nebensätze ineinander. Enjambement: Zeilensprung. Chiasmus: Überkreuzstellung (Die Kunst ist lang und kurz ist unser Leben).</div></details>
+    <details class="q" data-topic="text"><summary>Merkmale einer Zusammenfassung?</summary><div class="a">Basissatz (Autor, Titel, Textsorte, Ort, Datum, Thema), eigene Worte, Präsens, sachlich, keine Wertung, Konjunktiv bei Meinungen des Autors, 270 bis 330 Wörter.</div></details>
+
+    <details class="q" data-topic="gram"><summary>Wie bildest du Konjunktiv I und II? Wann nimmst du „würde“?</summary><div class="a">Konjunktiv I: Verbstamm + Endung (er trage, er sei). Konjunktiv II: Präteritum mit Umlaut (käme, trüge). Ist Konjunktiv I gleich dem Indikativ, nimm Konjunktiv II. Ist auch der gleich dem Präteritum (suchen), nimm würde + Infinitiv.</div></details>
+    <details class="q" data-topic="gram"><summary>Forme um: Sandra sagte: „Ich habe gestern das Buch gelesen.“</summary><div class="a">Sandra sagte, sie habe am Vortag das Buch gelesen.</div></details>
+    <details class="q" data-topic="gram"><summary>Forme um: Der Lehrer erklärte: „Die Schüler schreiben morgen einen Test.“</summary><div class="a">Der Lehrer erklärte, die Schüler schrieben am nächsten Tag einen Test. („schreiben“ wäre gleich dem Indikativ, darum Konjunktiv II „schrieben“.)</div></details>
+    <details class="q" data-topic="gram"><summary>Forme um: Er fragte: „Kommst du heute mit?“</summary><div class="a">Er fragte, ob sie an diesem Tag mitkomme.</div></details>
+    <details class="q" data-topic="gram"><summary>Bilde Konjunktiv I und II: „sie hält“, „es gefällt“, „du meinst“.</summary><div class="a">sie halte / sie hielte, es gefalle / es gefiele, du meinest / du würdest meinen.</div></details>
+    <details class="q" data-topic="gram"><summary>Was bedeuten A, B, G und R am Rand?</summary><div class="a">Ausdruck, Beistrich, Grammatik, Rechtschreibung.</div></details>
+  </div>
+</section>
+
+<!-- ===================== LERNPLAN ===================== -->
+<section id="plan">
+  <h2>Lernplan bis Dienstag</h2>
+  <p class="lead">Sechs Tage, je 30 bis 45 Minuten. Passe ihn an, wenn dein Termin kürzer ist.</p>
+  <ol class="plan">
+    <li><strong>Aufklärung.</strong> Lies den Abschnitt, dann die Abfragekarten dazu. Notiere dir Begriffe, die du nicht erklären kannst.</li>
+    <li><strong>Sturm und Drang und Werther.</strong> Besonders Natur-Briefe, Klopstock-Szene, Werther gegen Albert, Rezeption.</li>
+    <li><strong>Meinungsrede und Zusammenfassung.</strong> Aufbau, Argumente, Merkmale. Sag eine Minute laut: „Warum ist eine Meinungsrede …?“</li>
+    <li><strong>Rhetorische Mittel.</strong> Lern die Tabellen, dann suche in eigenen Texten drei Mittel und erkläre die Wirkung.</li>
+    <li><strong>Konjunktiv und Fehler.</strong> Forme zehn Sätze um. Durchsuche eine eigene Meinungsrede nach Beistrichen.</li>
+    <li><strong>Gesamtabfrage.</strong> Mische die Karten, antworte laut, wiederhole die roten Fälle. Früh schlafen gehen.</li>
+  </ol>
+</section>
+
+</div>
+
+<script>
+(function () {
+  var box = document.getElementById("cards");
+  var items = function () { return Array.prototype.slice.call(box.querySelectorAll("details.q")); };
+  document.getElementById("open-all").addEventListener("click", function () { items().forEach(function (d) { d.open = true; }); });
+  document.getElementById("close-all").addEventListener("click", function () { items().forEach(function (d) { d.open = false; }); });
+  document.getElementById("shuffle").addEventListener("click", function () {
+    var list = items();
+    for (var i = list.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = list[i]; list[i] = list[j]; list[j] = t;
+    }
+    list.forEach(function (d) { d.open = false; box.appendChild(d); });
+  });
+})();
+</script>
+</body>
+</html>
